@@ -665,3 +665,22 @@ body{
   .mood-card,.mood-card:first-child{grid-column:auto;min-height:230px}
   .spot-grid--editorial .spot-card:first-child .spot-photo{aspect-ratio:4/3}
 }
+
+/* 女性向けの柔らかさ（ピンクに寄せすぎず、生成り・緑・淡い土色で） */
+:root{
+  --terra:#C79A86;
+  --deep-terra:#9A6A56;
+  --radius:26px;
+}
+body{background:linear-gradient(180deg,#FAF7EF 0%,#EFF4E7 48%,#FAF7EF 100%)}
+.logo-mark{background:linear-gradient(135deg,var(--forest),#6F8F63)}
+.btn{border-radius:999px}
+.chip{border-radius:999px}
+.tag{background:rgba(199,154,134,.20);color:#6B4A3A}
+.course-purpose{background:rgba(154,106,86,.92)}
+.solo-comfort{
+  background:#EFF4E7;border:1px solid rgba(88,107,82,.28);border-radius:14px;
+  padding:.8rem 1rem;font-weight:700;color:var(--forest-dark);
+}
+.fav-btn{color:#B0705C}
+.fav-btn[aria-pressed="true"]{background:#B0705C}

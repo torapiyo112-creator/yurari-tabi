@@ -577,6 +577,7 @@ function renderDetail(id){
       </div>
       <aside class="detail-side" aria-label="空き状況と予約">
         <h2>空き状況の目安</h2>
+        <p class="solo-comfort">女性ひとりでも過ごしやすい目安 ${starsHTML((spot.metrics.quiet + spot.metrics.few) / 2, "女性ひとりでも過ごしやすい目安")}</p>
         <p>今後14日間のデモ表示です。日付を選ぶと、予約デモに引き継がれます。</p>
         <div class="availability">${availHTML}</div>
         <p class="spot-price"><small>1人あたり目安</small>${yen(spot.price)}〜</p>
@@ -757,6 +758,14 @@ function renderPlanner(){
 
 /* 目的別モデルコース（需要に合わせて選べる） */
 const COURSES = [
+  {id:"girls", purpose:"女子旅", title:"友達と行く、温泉とカフェのご褒美旅",
+   who:"女性同士・久しぶりに集まる友達と", days:"1泊2日", guests:3, access:"車なしOK・移動少なめ",
+   desc:"古民家カフェでゆっくり昼ごはん、温泉で温まって、夜は星空。写真を撮る時間も、おしゃべりの時間もたっぷり取れるコースです。",
+   items:[["tanada-cafe","12:00","縁側で昼ごはんと写真時間"],["onsen-sato","15:30","温泉宿でゆっくり"],["hoshi-kogen","20:00","焚き火と星空を眺める"]]},
+  {id:"solo-woman", purpose:"女子旅", title:"女性ひとりで安心、いたわりリセット旅",
+   who:"ひとり旅デビュー・静かに休みたい女性", days:"1泊2日", guests:1, access:"車なしOK・駅から近い順",
+   desc:"移動の負担と夜の不安を減らすため、駅から近く人の目がある場所を中心に。温泉と田舎ごはんで、無理なく回復する週末です。",
+   items:[["local-line","11:00","無人駅の町を散歩"],["tanada-cafe","12:30","古民家カフェで昼ごはん"],["onsen-sato","15:30","温泉と田舎ごはんで早めに休む"]]},
   {id:"reset", purpose:"疲れをリセット", title:"金曜の疲れをほどく、温泉1泊リセット",
    who:"仕事で疲れた20〜30代・ひとりでもふたりでも", days:"1泊2日", guests:2, access:"車なしOK・移動少なめ",
    desc:"考えることを減らすために、移動と予定を最小限に。着いたら温泉とごはん、あとは何もしない時間を確保するコースです。",
