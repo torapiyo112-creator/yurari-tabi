@@ -776,3 +776,36 @@ body{
 }
 .site-footer{background:linear-gradient(135deg,#2E4A3A,#4C7A5B 62%,#6F9A72)}
 .bottom-nav{background:rgba(255,255,255,.88);backdrop-filter:blur(14px)}
+
+/* トップだけヘッダーを透けさせ、美しい風景に重ねる */
+body[data-view="home"] .site-header{
+  position:absolute;top:0;left:0;right:0;
+  background:linear-gradient(180deg,rgba(39,59,47,.34),rgba(39,59,47,0));
+  backdrop-filter:none;border-bottom:0;
+}
+body[data-view="home"] .logo{color:#fff;text-shadow:0 2px 14px rgba(39,59,47,.45)}
+body[data-view="home"] .logo-mark{
+  background:rgba(255,255,255,.24);color:#fff;
+  border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(10px);
+}
+body[data-view="home"] .header-nav a{
+  color:#fff;font-weight:700;text-shadow:0 2px 12px rgba(39,59,47,.5);
+}
+body[data-view="home"] .header-nav a:hover,
+body[data-view="home"] .header-nav a[aria-current="page"]{border-bottom-color:#fff}
+body[data-view="home"] .fav-count{color:#FFE3D6}
+.hero-photo{height:88svh;min-height:620px}
+.hero::after{height:88svh;min-height:620px}
+.hero-photo img{object-position:center 46%}
+.hero-copy{
+  top:auto;bottom:0;
+  padding:clamp(28px,6vw,72px);
+  padding-bottom:clamp(92px,11vw,132px);
+}
+.hero-copy h1{letter-spacing:.04em}
+@media (max-width:640px){
+  .hero-photo{height:72svh;min-height:520px}
+  .hero::after{height:72svh;min-height:520px}
+  .hero-copy{padding:24px 22px 76px}
+}
