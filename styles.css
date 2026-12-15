@@ -646,3 +646,22 @@ body{
 .stars-empty{color:#D8DCCB}
 .metrics-mini{flex-wrap:wrap;gap:.5rem 1.4rem}
 .metric-head .stars{font-size:1.15rem}
+
+/* カードのサイズを均等にする（2026-12-15） */
+.mood-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.mood-card,.mood-card:first-child{grid-column:auto;min-height:340px;height:100%}
+.spot-grid{grid-auto-rows:1fr}
+.spot-card{height:100%}
+.spot-grid--editorial .spot-card:first-child{grid-column:auto}
+.spot-grid--editorial .spot-card:first-child .spot-photo{aspect-ratio:4/3}
+.spot-photo{flex:none}
+.season-grid{grid-auto-rows:1fr}
+.season-card{height:100%}
+@media (max-width:900px){
+  .mood-grid{grid-template-columns:repeat(2,1fr)}
+  .spot-grid--editorial .spot-card:first-child{grid-column:auto}
+}
+@media (max-width:640px){
+  .mood-card,.mood-card:first-child{grid-column:auto;min-height:230px}
+  .spot-grid--editorial .spot-card:first-child .spot-photo{aspect-ratio:4/3}
+}
