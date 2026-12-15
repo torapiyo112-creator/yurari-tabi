@@ -1180,6 +1180,23 @@ function init(){
   document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
 
   renderHome();
+(function initHeroExcitement(){
+  const badge = document.getElementById("weekendBadge");
+  if (badge) {
+    const day = new Date().getDay();
+    const untilSat = (6 - day + 7) % 7;
+    badge.textContent = untilSat === 0 ? "今日は土曜日。週末の旅に出かけよう" :
+      untilSat === 1 ? "明日は土曜日。週末の旅を計画しよう" :
+      `週末まであと${untilSat}日。旅の計画を立てよう`;
+  }
+  document.querySelectorAll("[data-hero-activity]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activities = new Set([btn.dataset.heroActivity]);
+      refreshSearchForms();
+      location.hash = "#/search";
+    });
+  });
+})();
   updateFavCount();
   window.addEventListener("hashchange", route);
   route();

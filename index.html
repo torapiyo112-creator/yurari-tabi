@@ -41,7 +41,14 @@
       <div class="hero-copy">
         <p class="hero-kicker">日本の自然で過ごす、小さな旅</p>
         <h1>週末、<br>ちょっとひと休み。</h1>
-        <p class="hero-sub">温泉と緑に包まれて、自分をいたわる小さな旅を見つけよう。</p>
+        <p class="hero-sub">温泉、星空、緑の風。今週末、自分をいたわる小さな旅に出かけよう。</p>
+        <p class="hero-weekend" id="weekendBadge"></p>
+        <div class="hero-quick" aria-label="したいことからすぐ探す">
+          <button type="button" data-hero-activity="温泉">♨ 温泉でほっと</button>
+          <button type="button" data-hero-activity="星空">✦ 星空を見たい</button>
+          <button type="button" data-hero-activity="焚き火">焚き火を囲みたい</button>
+          <button type="button" data-hero-activity="何もしない">何もしない贅沢</button>
+        </div>
       </div>
       <div class="search-panel-wrap">
         <div id="homeSearch"></div>
@@ -54,6 +61,21 @@
         <p>行き先が決まっていなくても大丈夫。今の気分や、してみたいことから旅先を探せます。</p>
       </div>
       <div class="mood-grid" id="moodGrid"></div>
+    </section>
+
+    <section class="photo-strip-section" aria-labelledby="photoStripHeading">
+      <div class="section-head reveal">
+        <h2 id="photoStripHeading">写真から、旅に出たくなる。</h2>
+        <p>気になる景色をタップすると、その旅先の詳細が見られます。</p>
+      </div>
+      <div class="photo-strip">
+        <a class="photo-strip-item" href="#/spot/onsen-sato"><img src="images/onsen-unsplash.jpg" alt="湯気の立つ温泉" loading="lazy"><span>温泉でほっとする</span></a>
+        <a class="photo-strip-item" href="#/spot/hoshi-kogen"><img src="images/stars-unsplash.jpg" alt="満天の星空" loading="lazy"><span>星空に包まれる</span></a>
+        <a class="photo-strip-item" href="#/spot/kawabe-yado"><img src="images/river-unsplash.jpg" alt="緑に囲まれた川" loading="lazy"><span>川辺で深呼吸</span></a>
+        <a class="photo-strip-item" href="#/spot/tanada-cafe"><img src="images/kominka.webp" alt="古民家カフェ" loading="lazy"><span>古民家でひと休み</span></a>
+        <a class="photo-strip-item" href="#/spot/local-line"><img src="images/train-pexels.jpg" alt="山あいのローカル線" loading="lazy"><span>ローカル線の旅</span></a>
+        <a class="photo-strip-item" href="#/spot/yuki-shuraku"><img src="images/snow-unsplash.jpg" alt="雪の集落" loading="lazy"><span>雪と囲炉裏の夜</span></a>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="recommendHeading">
