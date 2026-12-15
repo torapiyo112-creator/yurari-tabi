@@ -1109,3 +1109,13 @@ html,body{overflow-x:hidden}
 }
 
 .mood-section{padding-top:clamp(150px,14vw,190px);padding-bottom:clamp(150px,14vw,190px)}
+
+/* カードの下端と各要素の位置をきっちりそろえる */
+.spot-grid,#recentGrid{align-items:stretch}
+.spot-card,#recentGrid .spot-card{height:100%}
+.spot-area{min-height:2.7em}
+.spot-name{min-height:1.45em}
+.spot-catch{min-height:3.2em}
+.spot-body .tag-row{min-height:42px;align-content:flex-start}
+.metrics-mini{min-height:3.4em;align-content:flex-start}
+.spot-foot{margin-top:auto}
