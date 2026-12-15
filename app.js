@@ -137,15 +137,15 @@ const SPOTS = [
   }
 ];
 const GOURMET_BY_SPOT = {
-  "mori-hideaway":{dish:"山菜と木の実の森ごはん", desc:"採れたて山菜の天ぷらと、きのこの炊き込みご飯。", price:1800, image:"images/farm-unsplash.jpg"},
-  "tanada-cafe":{dish:"棚田米のおにぎり定食", desc:"棚田で育ったお米と、季節の野菜のおかず。", price:1200, image:"images/kominka.webp"},
-  "kawabe-yado":{dish:"清流の川魚の塩焼き", desc:"川辺で焼く鮎や岩魚と、山の幸の小鉢。", price:2200, image:"images/river-unsplash.jpg"},
-  "hoshi-kogen":{dish:"高原野菜とチーズの夕食", desc:"高原の野菜たっぷりのスープと地元チーズ。", price:2600, image:"images/highland.jpg"},
-  "onsen-sato":{dish:"温泉たまごと地酒の小鉢", desc:"湯上がりにうれしい、温泉たまごと山菜の小鉢。", price:1500, image:"images/onsen-unsplash.jpg"},
-  "tanbo-cycling":{dish:"農家のお母さんの田舎ランチ", desc:"自転車で走ったあとの、野菜たっぷり定食。", price:1100, image:"images/farm-unsplash.jpg"},
-  "hatake-minshuku":{dish:"畑の恵みまるごと朝ごはん", desc:"朝採れ野菜と自家製味噌汁、炊きたてご飯。", price:1300, image:"images/farm-unsplash.jpg"},
-  "local-line":{dish:"駅前食堂の手打ちそば", desc:"無人駅の近くの小さな食堂で味わう手打ちそば。", price:1000, image:"images/train-pexels.jpg"},
-  "yuki-shuraku":{dish:"囲炉裏の鍋と保存食", desc:"雪の夜に囲む鍋と、冬の保存食の小鉢。", price:2800, image:"images/snow-unsplash.jpg"}
+  "mori-hideaway":{dish:"山菜と木の実の森ごはん", desc:"採れたて山菜の天ぷらと、きのこの炊き込みご飯。", price:1800, image:"images/food-mori.jpg"},
+  "tanada-cafe":{dish:"棚田米のおにぎり定食", desc:"棚田で育ったお米と、季節の野菜のおかず。", price:1200, image:"images/food-onigiri.jpg"},
+  "kawabe-yado":{dish:"清流の川魚の塩焼き", desc:"川辺で焼く鮎や岩魚と、山の幸の小鉢。", price:2200, image:"images/food-fish.webp"},
+  "hoshi-kogen":{dish:"高原野菜とチーズの夕食", desc:"高原の野菜たっぷりのスープと地元チーズ。", price:2600, image:"images/food-veggie.webp"},
+  "onsen-sato":{dish:"温泉たまごと地酒の小鉢", desc:"湯上がりにうれしい、温泉たまごと山菜の小鉢。", price:1500, image:"images/food-egg.jpg"},
+  "tanbo-cycling":{dish:"農家のお母さんの田舎ランチ", desc:"自転車で走ったあとの、野菜たっぷり定食。", price:1100, image:"images/food-lunch.jpg"},
+  "hatake-minshuku":{dish:"畑の恵みまるごと朝ごはん", desc:"朝採れ野菜と自家製味噌汁、炊きたてご飯。", price:1300, image:"images/food-breakfast.png"},
+  "local-line":{dish:"駅前食堂の手打ちそば", desc:"無人駅の近くの小さな食堂で味わう手打ちそば。", price:1000, image:"images/food-soba.jpg"},
+  "yuki-shuraku":{dish:"囲炉裏の鍋と保存食", desc:"雪の夜に囲む鍋と、冬の保存食の小鉢。", price:2800, image:"images/food-nabe.jpg"}
 };
 SPOTS.forEach(spot => { spot.gourmet = GOURMET_BY_SPOT[spot.id]; });
 
