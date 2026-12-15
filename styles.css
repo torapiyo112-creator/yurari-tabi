@@ -1097,3 +1097,15 @@ html,body{overflow-x:hidden}
   .detail-gourmet{grid-template-columns:1fr}
   .detail-gourmet img{width:100%}
 }
+
+/* 波線の変化をはっきりさせる */
+.mood-section::after{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='110' viewBox='0 0 720 110' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L720,0 L720,34 C590,96 470,6 350,58 C235,108 115,14 0,62 Z' fill='%23EDF6E8'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='110' viewBox='0 0 720 110' preserveAspectRatio='none'%3E%3Cpath d='M0,110 L720,110 L720,76 C590,14 470,104 350,52 C235,2 115,96 0,48 Z' fill='%23EDF6E8'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(255,255,255,.78),rgba(248,252,244,.66) 48%,rgba(255,255,255,.80));
+  background-size:720px 110px,720px 110px,100% 100%;
+  animation-duration:7s;
+}
+
+.mood-section{padding-top:clamp(150px,14vw,190px);padding-bottom:clamp(150px,14vw,190px)}
