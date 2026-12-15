@@ -604,10 +604,11 @@ function renderDetail(id){
         </ol>
         <h2>選べるプラン</h2>
         <div class="plan-list">
-          ${spot.plans.map(plan => `
+          ${spot.plans.map((plan, planIndex) => `
             <div class="plan-card">
-              <div><h3>${esc(plan.name)}</h3><p>${esc(plan.desc)}</p></div>
-              <div>
+              <img class="plan-photo" src="${ACTIVITY_IMAGES[spot.activities[planIndex]] || spot.image}" alt="${esc(plan.name)}のイメージ写真" loading="lazy">
+              <div class="plan-text"><h3>${esc(plan.name)}</h3><p>${esc(plan.desc)}</p></div>
+              <div class="plan-action">
                 <p class="plan-price">1人 ${yen(plan.price)}〜</p>
                 <button type="button" class="btn btn--primary" data-book-plan="${plan.id}">このプランで予約デモへ</button>
               </div>
