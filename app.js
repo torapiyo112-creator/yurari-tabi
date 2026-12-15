@@ -224,9 +224,6 @@ function starsHTML(value, label){
 /* スポットカード */
 function spotCardHTML(spot){
   const fav = isFavorite(spot.id);
-  const recent = loadJSON("yurariRecent", []).filter(id => id !== spot.id);
-  recent.unshift(spot.id);
-  saveJSON("yurariRecent", recent.slice(0, 6));
   const tags = spot.activities.slice(0,3).map(a => '<span class="tag">' + esc(a) + "</span>").join("");
   return `
   <article class="spot-card reveal">
@@ -470,7 +467,7 @@ function renderHome(){
   });
 
   const recommended = [...SPOTS].sort((a,b) =>
-    (b.metrics.quiet + b.metrics.extra) - (a.metrics.quiet + a.metrics.extra)).slice(0,5);
+    (b.metrics.quiet + b.metrics.extra) - (a.metrics.quiet + a.metrics.extra)).slice(0,6);
   const recGrid = document.getElementById("recommendGrid");
   recGrid.innerHTML = recommended.map(spotCardHTML).join("");
   bindFavButtons(recGrid);
@@ -532,6 +529,9 @@ function renderDetail(id){
   }
   detailSelectedDate = state.date || "";
   const fav = isFavorite(spot.id);
+  const recent = loadJSON("yurariRecent", []).filter(id => id !== spot.id);
+  recent.unshift(spot.id);
+  saveJSON("yurariRecent", recent.slice(0, 6));
   const metricDefs = [
     ["静けさ", spot.metrics.quiet, "音や人の気配の少なさの目安"],
     ["緑の濃さ", spot.metrics.green, "周囲の自然の豊かさの目安"],
