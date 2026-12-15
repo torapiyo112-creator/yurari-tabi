@@ -486,3 +486,34 @@ body{
   .section{padding:72px 20px}
   .spot-body{padding:24px 24px 26px}
 }
+
+/* 予算スライダー（棒の上を丸が動く） */
+.budget-slider{padding:.2rem .2rem 0}
+.budget-value{
+  display:inline-block;font-weight:700;color:var(--forest-dark);
+  background:rgba(111,143,99,.20);border-radius:999px;padding:.18rem .95rem;margin-bottom:.55rem;
+}
+.budget-slider input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;--fill:100%;
+}
+.budget-slider input[type="range"]::-webkit-slider-runnable-track{
+  height:8px;border-radius:999px;
+  background:linear-gradient(90deg,var(--forest) var(--fill),#DCE3D2 var(--fill));
+}
+.budget-slider input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;
+  background:#fff;border:3px solid var(--forest);box-shadow:0 4px 14px rgba(52,76,61,.30);
+}
+.budget-slider input[type="range"]::-moz-range-track{
+  height:8px;border-radius:999px;background:#DCE3D2;
+}
+.budget-slider input[type="range"]::-moz-range-progress{
+  height:8px;border-radius:999px;background:var(--forest);
+}
+.budget-slider input[type="range"]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--forest);
+  box-shadow:0 4px 14px rgba(52,76,61,.30);
+}
+.budget-scale{
+  display:flex;justify-content:space-between;color:var(--deep-sage);font-size:.82rem;font-weight:500;
+}

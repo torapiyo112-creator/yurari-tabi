@@ -153,7 +153,7 @@ const SEASON_CARDS = [
 
 /* 状態 */
 const state = {
-  mood:"", activities:new Set(), days:"", budget:"",
+  mood:"", activities:new Set(), days:"", budget:20000,
   date:"", guests:2, season:"", placeType:"", sort:"recommend"
 };
 let favorites = loadJSON("yurariFavorites", []);
@@ -255,6 +255,9 @@ function chipGroupHTML(name, options, selected, multi){
     return `<button type="button" class="chip" data-chip-group="${name}" data-chip-value="${esc(opt)}" aria-pressed="${on}">${esc(opt)}</button>`;
   }).join("");
 }
+function budgetLabel(){
+  return state.budget >= 20000 ? "指定なし" : state.budget.toLocaleString("ja-JP") + "円以内";
+}
 function searchFormHTML(prefix){
   return `
   <form class="search-panel" id="${prefix}Form" aria-label="旅先検索">
@@ -275,7 +278,11 @@ function searchFormHTML(prefix){
       </fieldset>
       <fieldset class="field">
         <legend>予算（1人あたり）</legend>
-        <div class="chip-row" data-chip-area="budget">${chipGroupHTML("budget", ["1万円以内","2万円以内","3万円以内"], state.budget, false)}</div>
+        <div class="budget-slider">
+          <output class="budget-value" data-budget-value>${budgetLabel()}</output>
+          <input type="range" data-budget-range min="5000" max="20000" step="1000" value="${state.budget}" style="--fill:${(state.budget-5000)/15000*100}%" aria-label="予算の上限（1人あたり）">
+          <div class="budget-scale" aria-hidden="true"><span>5千円</span><span>1万円</span><span>1.5万円</span><span>指定なし</span></div>
+        </div>
       </fieldset>
     </div>
     <button type="button" class="details-toggle" data-details-toggle aria-expanded="false">もっと条件を絞る（日程・人数・季節・場所）</button>
@@ -319,12 +326,16 @@ function bindSearchForm(container, onSubmit){
         state.mood = state.mood === value ? "" : value;
       }else if(group === "days"){
         state.days = state.days === value ? "" : value;
-      }else if(group === "budget"){
-        state.budget = state.budget === value ? "" : value;
       }
       refreshSearchForms();
       if(currentView() === "search") renderResults();
     });
+  });
+  const budgetRange = form.querySelector("[data-budget-range]");
+  budgetRange.addEventListener("input", () => {
+    state.budget = Number(budgetRange.value);
+    refreshSearchForms();
+    if(currentView() === "search") renderResults();
   });
   const toggle = form.querySelector("[data-details-toggle]");
   const details = form.querySelector("[data-search-details]");
@@ -355,16 +366,20 @@ function refreshSearchForms(){
     if(group === "activities") on = state.activities.has(value);
     else if(group === "mood") on = state.mood === value;
     else if(group === "days") on = state.days === value;
-    else if(group === "budget") on = state.budget === value;
     chip.setAttribute("aria-pressed", String(on));
   });
+  document.querySelectorAll("[data-budget-range]").forEach(range => {
+    range.value = state.budget;
+    range.style.setProperty("--fill", ((state.budget - 5000) / 15000 * 100) + "%");
+  });
+  document.querySelectorAll("[data-budget-value]").forEach(out => { out.textContent = budgetLabel(); });
   document.querySelectorAll("[data-detail]").forEach(input => {
     const key = input.dataset.detail;
     if(document.activeElement !== input) input.value = state[key];
   });
 }
 function resetFilters(){
-  state.mood = ""; state.activities = new Set(); state.days = ""; state.budget = "";
+  state.mood = ""; state.activities = new Set(); state.days = ""; state.budget = 20000;
   state.date = ""; state.guests = 2; state.season = ""; state.placeType = "";
   refreshSearchForms();
   renderResults();
@@ -372,10 +387,7 @@ function resetFilters(){
 
 /* 絞り込み・並び替え */
 function budgetLimit(){
-  if(state.budget === "1万円以内") return 10000;
-  if(state.budget === "2万円以内") return 20000;
-  if(state.budget === "3万円以内") return 30000;
-  return Infinity;
+  return state.budget >= 20000 ? Infinity : state.budget;
 }
 function filteredSpots(){
   const limit = budgetLimit();
@@ -406,7 +418,7 @@ function renderResults(){
   if(state.mood) conditions.push(state.mood);
   if(state.activities.size) conditions.push([...state.activities].join("・"));
   if(state.days) conditions.push(state.days);
-  if(state.budget) conditions.push(state.budget);
+  if(state.budget < 20000) conditions.push(budgetLabel());
   if(state.season) conditions.push(state.season);
   if(state.placeType) conditions.push(state.placeType);
   count.textContent = (conditions.length ? conditions.join(" / ") + " ： " : "") + list.length + "件の旅先が見つかりました";
