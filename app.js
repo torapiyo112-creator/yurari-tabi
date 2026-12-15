@@ -153,7 +153,7 @@ const SEASON_CARDS = [
 
 /* 状態 */
 const state = {
-  mood:"", activities:new Set(), days:"", budget:20000,
+  mood:"", activities:new Set(), days:"", budget:20000, keyword:"",
   date:"", guests:2, season:"", placeType:"", sort:"recommend"
 };
 let favorites = loadJSON("yurariFavorites", []);
@@ -224,6 +224,9 @@ function starsHTML(value, label){
 /* スポットカード */
 function spotCardHTML(spot){
   const fav = isFavorite(spot.id);
+  const recent = loadJSON("yurariRecent", []).filter(id => id !== spot.id);
+  recent.unshift(spot.id);
+  saveJSON("yurariRecent", recent.slice(0, 6));
   const tags = spot.activities.slice(0,3).map(a => '<span class="tag">' + esc(a) + "</span>").join("");
   return `
   <article class="spot-card reveal">
@@ -269,6 +272,10 @@ function searchFormHTML(prefix){
   <form class="search-panel" id="${prefix}Form" aria-label="旅先検索">
     <h2>旅先を探す</h2>
     <p class="search-lead">今、どんな旅がしたいですか？気分やしたいことから探せます。</p>
+    <div class="field">
+      <label class="keyword-label" for="${prefix}Keyword">キーワードで探す</label>
+      <input class="keyword-input" id="${prefix}Keyword" type="search" value="${esc(state.keyword)}" placeholder="例：温泉、信州、古民家、星空" autocomplete="off">
+    </div>
     <fieldset class="field">
       <legend>今の気分 <span class="optional">（任意・1つ）</span></legend>
       <div class="chip-row" data-chip-area="mood">${chipGroupHTML("mood", MOODS, state.mood, false)}</div>
@@ -320,6 +327,11 @@ function searchFormHTML(prefix){
   </form>`;
 }
 function bindSearchForm(container, onSubmit){
+  const keywordInput = container.querySelector(".keyword-input");
+  if (keywordInput) keywordInput.addEventListener("input", () => {
+    state.keyword = keywordInput.value.trim();
+    if (location.hash.startsWith("#/search")) renderResults();
+  });
   const form = container.querySelector("form");
   form.querySelectorAll("[data-chip-group]").forEach(chip => {
     chip.addEventListener("click", () => {
@@ -385,7 +397,7 @@ function refreshSearchForms(){
   });
 }
 function resetFilters(){
-  state.mood = ""; state.activities = new Set(); state.days = ""; state.budget = 20000;
+  state.mood = ""; state.keyword = ""; state.activities = new Set(); state.days = ""; state.budget = 20000;
   state.date = ""; state.guests = 2; state.season = ""; state.placeType = "";
   refreshSearchForms();
   renderResults();
@@ -406,6 +418,10 @@ function filteredSpots(){
     if(spot.price > limit) return false;
     if(state.season && !spot.seasons.includes(state.season)) return false;
     if(state.placeType && spot.type !== state.placeType) return false;
+    if(state.keyword){
+      const hay = [spot.name, spot.area, spot.type, spot.description, ...spot.activities].join(" ");
+      if(!hay.includes(state.keyword)) return false;
+    }
     return true;
   });
   const score = spot => spot.metrics.quiet + spot.metrics.extra + spot.metrics.few;
@@ -458,6 +474,15 @@ function renderHome(){
   const recGrid = document.getElementById("recommendGrid");
   recGrid.innerHTML = recommended.map(spotCardHTML).join("");
   bindFavButtons(recGrid);
+
+  const recentSpots = loadJSON("yurariRecent", []).map(spotById).filter(Boolean);
+  const recentSection = document.getElementById("recentSection");
+  if (recentSection) {
+    recentSection.hidden = recentSpots.length === 0;
+    const recentGrid = document.getElementById("recentGrid");
+    recentGrid.innerHTML = recentSpots.map(spotCardHTML).join("");
+    bindFavButtons(recentGrid);
+  }
 
   document.getElementById("seasonGrid").innerHTML = SEASON_CARDS.map(card => `
     <button type="button" class="season-card reveal" data-season="${card.season}"
@@ -1188,6 +1213,11 @@ function init(){
     badge.textContent = untilSat === 0 ? "今日は土曜日。週末の旅に出かけよう" :
       untilSat === 1 ? "明日は土曜日。週末の旅を計画しよう" :
       `週末まであと${untilSat}日。旅の計画を立てよう`;
+  }
+  const backBtn = document.getElementById("backToTop");
+  if (backBtn) {
+    window.addEventListener("scroll", () => { backBtn.hidden = window.scrollY < 600; }, {passive:true});
+    backBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
   }
   document.querySelectorAll("[data-hero-activity]").forEach(btn => {
     btn.addEventListener("click", () => {

@@ -87,6 +87,14 @@
       <p class="section-more"><a class="btn btn--ghost" href="#/search">すべての旅先を見る</a></p>
     </section>
 
+    <section class="section" id="recentSection" aria-labelledby="recentHeading" hidden>
+      <div class="section-head reveal">
+        <h2 id="recentHeading">最近見た旅先</h2>
+        <p>気になっていた場所に、すぐ戻れます。</p>
+      </div>
+      <div class="spot-grid" id="recentGrid"></div>
+    </section>
+
     <section class="course-teaser reveal" aria-labelledby="courseTeaserHeading">
       <img class="course-teaser-photo" src="images/train-pexels.jpg" alt="山あいの駅に停まる黄色いローカル線の列車" loading="lazy">
       <div class="course-teaser-panel">
@@ -206,5 +214,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="app.js"></script>
+<button type="button" id="backToTop" class="back-to-top" aria-label="ページの上へ戻る" hidden>↑</button>
 </body>
 </html>

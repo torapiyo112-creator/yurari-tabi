@@ -893,3 +893,36 @@ body[data-view="home"] .fav-count{color:#FFE3D6}
   .course-card-photo{height:260px}
   .detail-hero{min-height:58svh}
 }
+
+/* メインカラー（深い緑）の存在感を強める */
+:root{--forest:#1F4633;--forest-dark:#163325;--sage:#3E6B4F}
+.section-head h1,.section-head h2,.search-panel h2{color:var(--forest-dark)}
+.section-head h1::before,.section-head h2::before{
+  width:64px;height:6px;background:linear-gradient(90deg,var(--forest),#7FB069);
+}
+.logo{color:var(--forest-dark)}
+.logo-mark{background:var(--forest);color:#fff}
+.header-nav a[aria-current="page"]{color:var(--forest-dark);border-bottom:3px solid var(--forest)}
+.btn--primary{background:linear-gradient(135deg,var(--forest-dark),var(--forest) 55%,#3E6B4F)}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.field legend,.course-filter-label{color:var(--forest-dark)}
+.spot-price,.course-total,.plan-total{color:var(--forest-dark)}
+.tag{background:rgba(31,70,51,.12);color:var(--forest-dark);font-weight:700}
+.course-purpose{background:var(--forest);color:#fff}
+.site-footer{background:linear-gradient(135deg,var(--forest-dark),var(--forest) 60%,#3E6B4F)}
+.bottom-nav a[aria-current="page"]{color:var(--forest-dark);font-weight:800}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(31,70,51,.35);border-color:var(--forest)}
+
+/* 便利さ：キーワード検索と上へ戻るボタン */
+.keyword-label{display:block;font-weight:800;color:var(--forest-dark);margin-bottom:.6rem}
+.keyword-input{
+  width:100%;min-height:56px;border:2px solid rgba(31,70,51,.45);border-radius:16px;
+  padding:.8rem 1.1rem;font:inherit;font-size:1rem;background:#fff;color:#243126;
+}
+.back-to-top{
+  position:fixed;right:22px;bottom:96px;z-index:60;
+  width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;
+  background:var(--forest);color:#fff;font-size:1.4rem;font-weight:800;
+  box-shadow:0 16px 36px rgba(22,51,37,.35);
+}
+.back-to-top:hover{background:var(--forest-dark)}
