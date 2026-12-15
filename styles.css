@@ -1119,3 +1119,18 @@ html,body{overflow-x:hidden}
 .spot-body .tag-row{min-height:42px;align-content:flex-start}
 .metrics-mini{min-height:3.4em;align-content:flex-start}
 .spot-foot{margin-top:auto}
+
+/* 波線のがたがたをなくして滑らかにする */
+.mood-section{clip-path:none}
+.mood-section::after{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='110' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,50 C1320,98 1200,98 1080,50 C960,2 840,2 720,50 C600,98 480,98 360,50 C240,2 120,2 0,50 Z' fill='%23EDF6E8'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='110' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0,110 L1440,110 L1440,60 C1320,12 1200,12 1080,60 C960,108 840,108 720,60 C600,12 480,12 360,60 C240,108 120,108 0,60 Z' fill='%23EDF6E8'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(255,255,255,.78),rgba(248,252,244,.66) 48%,rgba(255,255,255,.80));
+  background-size:1440px 110px,1440px 110px,100% 100%;
+  animation-duration:12s;
+}
+@keyframes waveDrift{
+  from{background-position:0 0,0 100%,0 0}
+  to{background-position:1440px 0,-1440px 100%,0 0}
+}
