@@ -543,3 +543,64 @@ body{
   .hero::after{height:56svh;min-height:400px}
   .search-panel-wrap{margin:-22px auto 0}
 }
+
+/* 自分の旅行プラン */
+.planner{margin-top:clamp(64px,9vw,110px)}
+.planner-head{margin-bottom:1.6rem}
+.planner-card{
+  background:#fff;border:1px solid rgba(88,107,82,.30);border-radius:26px;
+  padding:clamp(24px,4vw,40px);box-shadow:0 18px 48px rgba(52,76,61,.12);
+}
+.plan-add{
+  display:grid;grid-template-columns:1.6fr .7fr 1.2fr auto;gap:1rem;align-items:end;
+  margin-top:1.4rem;padding-top:1.4rem;border-top:1px dashed rgba(88,107,82,.4);
+}
+.plan-items{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.9rem}
+.plan-item{
+  display:flex;gap:1rem;align-items:center;background:#EFF4E7;
+  border:1px solid rgba(88,107,82,.25);border-radius:18px;padding:.8rem 1rem;
+}
+.plan-item img{width:92px;height:72px;object-fit:cover;border-radius:12px;flex:none}
+.plan-item-body{flex:1;min-width:0}
+.plan-item-time{margin:0;color:var(--deep-sage);font-weight:700;font-size:.88rem}
+.plan-item-body strong{display:block;font-size:1.08rem}
+.plan-item-body strong a{color:var(--forest-dark);text-decoration:none}
+.plan-item-body strong a:hover{text-decoration:underline}
+.plan-item-area{color:#454b43;font-size:.92rem}
+.plan-item-note{margin:.25rem 0 0;color:#454b43}
+.plan-item-actions{display:flex;gap:.4rem;flex:none}
+.plan-item-actions button{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(88,107,82,.45);
+  background:#fff;color:var(--forest-dark);font-size:1.05rem;cursor:pointer;
+}
+.plan-item-actions button:disabled{opacity:.35;cursor:not-allowed}
+.plan-empty{
+  text-align:center;color:var(--deep-sage);border:1px dashed rgba(88,107,82,.45);
+  border-radius:18px;padding:2rem 1.2rem;background:rgba(239,244,231,.55);
+}
+.plan-summary{
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+  margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line);
+}
+.plan-summary p{margin:0;color:#3E4A3C}
+.plan-summary strong{display:block;font-size:1.7rem;color:var(--forest-dark)}
+.plan-summary span{font-size:.85rem;color:var(--deep-sage)}
+.saved-plans-head{margin:2.6rem 0 1rem;font-size:1.4rem}
+.saved-plan-card{
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid rgba(88,107,82,.28);border-radius:20px;
+  padding:1.3rem 1.5rem;margin-top:1rem;
+}
+.saved-plan-card p{margin:.3rem 0 0;color:#454b43}
+.saved-plan-route{color:var(--deep-sage);font-weight:700}
+.saved-plan-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+@media (max-width:900px){
+  .plan-add{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .plan-add{grid-template-columns:1fr}
+  .plan-item{align-items:flex-start}
+  .plan-item img{width:72px;height:64px}
+  .plan-item-actions{flex-direction:column}
+  .plan-summary .btn{width:100%}
+}

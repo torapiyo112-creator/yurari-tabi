@@ -427,6 +427,7 @@ function renderResults(){
   grid.hidden = list.length === 0;
   bindFavButtons(grid);
   observeReveals(grid);
+  renderPlanner();
 }
 
 /* トップ描画 */
@@ -606,6 +607,147 @@ function renderDetail(id){
   }
 }
 
+
+/* 自分の旅行プラン（お気に入りページ） */
+let savedPlans = loadJSON("yurariPlans", []);
+let planDraft = loadJSON("yurariPlanDraft", {title:"", date:"", guests:2, memo:"", items:[]});
+if(!Array.isArray(planDraft.items)) planDraft.items = [];
+function savePlanDraft(){ saveJSON("yurariPlanDraft", planDraft); }
+function planTotal(items, guests){
+  return items.reduce((sum, item) => {
+    const spot = spotById(item.spotId);
+    return sum + (spot ? spot.price : 0);
+  }, 0) * (guests || 1);
+}
+function renderPlanner(){
+  const box = document.getElementById("tripPlanner");
+  if(!box) return;
+  const spotOptions = SPOTS.map(spot =>
+    `<option value="${spot.id}">${isFavorite(spot.id) ? "♥ " : ""}${esc(spot.name)}（${esc(spot.area)}・${yen(spot.price)}〜）</option>`
+  ).join("");
+  const itemsHTML = planDraft.items.length ? planDraft.items.map((item, i) => {
+    const spot = spotById(item.spotId);
+    if(!spot) return "";
+    return `<li class="plan-item">
+      <img src="${spot.image}" alt="">
+      <div class="plan-item-body">
+        <p class="plan-item-time">${esc(item.time || "時間未定")}</p>
+        <strong><a href="#/spot/${spot.id}">${esc(spot.name)}</a></strong>
+        <span class="plan-item-area">${esc(spot.area)}・目安 ${yen(spot.price)}〜</span>
+        ${item.note ? `<p class="plan-item-note">${esc(item.note)}</p>` : ""}
+      </div>
+      <div class="plan-item-actions">
+        <button type="button" data-plan-move="-1" data-plan-index="${i}" ${i===0?"disabled":""} aria-label="上へ移動">↑</button>
+        <button type="button" data-plan-move="1" data-plan-index="${i}" ${i===planDraft.items.length-1?"disabled":""} aria-label="下へ移動">↓</button>
+        <button type="button" data-plan-remove="${i}" aria-label="プランから外す">×</button>
+      </div>
+    </li>`;
+  }).join("") : `<li class="plan-empty">まだ旅先が入っていません。お気に入りや旅先一覧から、行きたい順に追加してみましょう。</li>`;
+  const savedHTML = savedPlans.length ? `<h3 class="saved-plans-head">保存したプラン</h3>` + savedPlans.slice().reverse().map(plan => `
+    <article class="saved-plan-card">
+      <div>
+        <strong>${esc(plan.title || "無題の旅プラン")}</strong>
+        <p>${plan.date ? formatDateJP(plan.date) + "・" : ""}${plan.guests}人・${plan.items.length}か所・目安合計 ${yen(planTotal(plan.items, plan.guests))}</p>
+        <p class="saved-plan-route">${plan.items.map(item => { const sp = spotById(item.spotId); return sp ? esc(sp.name) : ""; }).filter(Boolean).join(" → ")}</p>
+        ${plan.memo ? `<p class="plan-item-note">${esc(plan.memo)}</p>` : ""}
+      </div>
+      <div class="saved-plan-actions">
+        <button type="button" class="btn btn--ghost" data-plan-load="${plan.id}">読み込む</button>
+        <button type="button" class="btn btn--ghost" data-plan-delete="${plan.id}">削除</button>
+      </div>
+    </article>`).join("") : "";
+  box.innerHTML = `
+    <div class="planner">
+      <div class="section-head planner-head">
+        <h2>自分の旅行プランを計画する</h2>
+        <p>行きたい旅先を順番に並べて、日程やメモ、予算の目安までまとめられます。</p>
+      </div>
+      <div class="planner-card">
+        <div class="form-grid">
+          <label class="form-field">プランの名前
+            <input type="text" id="planTitle" placeholder="例：週末、里山でのんびり" value="${esc(planDraft.title)}">
+          </label>
+          <label class="form-field">出発日
+            <input type="date" id="planDate" min="${todayISO()}" value="${esc(planDraft.date)}">
+          </label>
+          <label class="form-field">人数
+            <select id="planGuests">${[1,2,3,4,5,6].map(n => `<option value="${n}" ${planDraft.guests===n?"selected":""}>${n}人</option>`).join("")}</select>
+          </label>
+          <label class="form-field">旅のメモ
+            <input type="text" id="planMemo" placeholder="例：焚き火と星空を楽しみたい" value="${esc(planDraft.memo)}">
+          </label>
+        </div>
+        <div class="plan-add">
+          <label class="form-field">追加する旅先
+            <select id="planSpotSelect">${spotOptions}</select>
+          </label>
+          <label class="form-field">時間
+            <input type="time" id="planTime" value="10:00">
+          </label>
+          <label class="form-field">ひとことメモ
+            <input type="text" id="planNote" placeholder="例：古民家カフェで昼ごはん">
+          </label>
+          <button type="button" class="btn btn--primary" id="planAddBtn">プランに追加</button>
+        </div>
+        <ol class="plan-items">${itemsHTML}</ol>
+        <div class="plan-summary">
+          <p>目安合計（${planDraft.guests}人分）<strong>${yen(planTotal(planDraft.items, planDraft.guests))}</strong><span>※各スポットの1人あたり目安料金の合計です</span></p>
+          <button type="button" class="btn btn--primary" id="planSaveBtn" ${planDraft.items.length?"":"disabled"}>このプランを保存する</button>
+        </div>
+      </div>
+      ${savedHTML}
+    </div>`;
+  const bindDraft = (id, key, numeric) => {
+    const el = box.querySelector(id);
+    el.addEventListener("input", () => { planDraft[key] = numeric ? Number(el.value) : el.value; savePlanDraft(); });
+    el.addEventListener("change", () => { planDraft[key] = numeric ? Number(el.value) : el.value; savePlanDraft(); if(key === "guests") renderPlanner(); });
+  };
+  bindDraft("#planTitle", "title");
+  bindDraft("#planDate", "date");
+  bindDraft("#planGuests", "guests", true);
+  bindDraft("#planMemo", "memo");
+  box.querySelector("#planAddBtn").addEventListener("click", () => {
+    planDraft.items.push({
+      spotId: box.querySelector("#planSpotSelect").value,
+      time: box.querySelector("#planTime").value,
+      note: box.querySelector("#planNote").value.trim()
+    });
+    savePlanDraft();
+    renderPlanner();
+    showToast("旅行プランに追加しました");
+  });
+  box.querySelectorAll("[data-plan-move]").forEach(btn => btn.addEventListener("click", () => {
+    const i = Number(btn.dataset.planIndex), j = i + Number(btn.dataset.planMove);
+    [planDraft.items[i], planDraft.items[j]] = [planDraft.items[j], planDraft.items[i]];
+    savePlanDraft(); renderPlanner();
+  }));
+  box.querySelectorAll("[data-plan-remove]").forEach(btn => btn.addEventListener("click", () => {
+    planDraft.items.splice(Number(btn.dataset.planRemove), 1);
+    savePlanDraft(); renderPlanner();
+  }));
+  box.querySelector("#planSaveBtn").addEventListener("click", () => {
+    savedPlans.push({id: "plan-" + Date.now(), title: planDraft.title, date: planDraft.date,
+      guests: planDraft.guests, memo: planDraft.memo, items: planDraft.items.map(item => ({...item}))});
+    saveJSON("yurariPlans", savedPlans);
+    renderPlanner();
+    showToast("旅行プランを保存しました");
+  });
+  box.querySelectorAll("[data-plan-load]").forEach(btn => btn.addEventListener("click", () => {
+    const plan = savedPlans.find(pl => pl.id === btn.dataset.planLoad);
+    if(!plan) return;
+    planDraft = {title: plan.title, date: plan.date, guests: plan.guests, memo: plan.memo,
+      items: plan.items.map(item => ({...item}))};
+    savePlanDraft(); renderPlanner();
+    showToast("プランを読み込みました");
+  }));
+  box.querySelectorAll("[data-plan-delete]").forEach(btn => btn.addEventListener("click", () => {
+    savedPlans = savedPlans.filter(pl => pl.id !== btn.dataset.planDelete);
+    saveJSON("yurariPlans", savedPlans);
+    renderPlanner();
+    showToast("保存したプランを削除しました");
+  }));
+}
+
 /* お気に入り・予約履歴 */
 function renderFavorites(){
   const grid = document.getElementById("favoritesGrid");
@@ -616,6 +758,7 @@ function renderFavorites(){
   empty.hidden = list.length > 0;
   bindFavButtons(grid);
   observeReveals(grid);
+  renderPlanner();
 
   const reservations = loadJSON("yurariReservations", []);
   const history = document.getElementById("reservationHistory");
