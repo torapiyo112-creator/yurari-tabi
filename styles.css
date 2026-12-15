@@ -517,3 +517,29 @@ body{
 .budget-scale{
   display:flex;justify-content:space-between;color:var(--deep-sage);font-size:.82rem;font-weight:500;
 }
+
+/* 検索欄の見やすさとメイン画像への被りを調整（2026-12-15） */
+.hero{min-height:0;overflow:visible}
+.hero-photo{position:relative;height:70svh;min-height:500px}
+.hero::after{height:70svh;min-height:500px;bottom:auto}
+.hero-copy{position:absolute;top:0;left:0;right:0;margin:0}
+.search-panel-wrap{margin:-54px auto 0}
+.search-panel{
+  background:#FFFFFF;
+  border:1px solid rgba(88,107,82,.35);
+  backdrop-filter:none;
+  box-shadow:0 22px 54px rgba(39,59,47,.20);
+}
+.search-panel h2{color:var(--forest-dark)}
+.search-panel .search-lead{color:#3E4A3C}
+.field legend,.field-label{font-size:1.02rem}
+.chip{
+  background:#EFF4E7;
+  border-color:rgba(88,107,82,.55);
+  color:var(--ink);
+}
+@media (max-width:640px){
+  .hero-photo{height:56svh;min-height:400px}
+  .hero::after{height:56svh;min-height:400px}
+  .search-panel-wrap{margin:-22px auto 0}
+}
