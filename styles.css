@@ -1060,3 +1060,12 @@ html,body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){
   .mood-section::after{animation:none}
 }
+
+/* カード内の星評価から料金までの空きを詰める */
+.spot-grid{align-items:start}
+.spot-card{height:auto}
+.metrics-mini{gap:.2rem 1rem}
+.spot-foot{margin-top:.35rem;padding-top:.7rem}
+
+#recentGrid{align-items:start}
+#recentGrid .spot-card{height:auto}
