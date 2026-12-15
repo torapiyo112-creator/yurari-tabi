@@ -215,6 +215,12 @@ function updateFavCount(){
   el.textContent = favorites.length ? "(" + favorites.length + ")" : "";
 }
 
+
+function starsHTML(value, label){
+  const filled = Math.max(1, Math.min(5, Math.round(value / 20)));
+  return `<span class="stars" role="img" aria-label="${label} 5段階中${filled}">${"★".repeat(filled)}<span class="stars-empty">${"★".repeat(5 - filled)}</span></span>`;
+}
+
 /* スポットカード */
 function spotCardHTML(spot){
   const fav = isFavorite(spot.id);
@@ -232,8 +238,8 @@ function spotCardHTML(spot){
       <p class="spot-catch">${esc(spot.catch)}</p>
       <div class="tag-row">${tags}</div>
       <div class="metrics-mini">
-        <span>静けさ <strong>${spot.metrics.quiet}</strong></span>
-        <span>非日常度 <strong>${spot.metrics.extra}</strong></span>
+        <span>静けさ ${starsHTML(spot.metrics.quiet, "静けさ")}</span>
+        <span>非日常度 ${starsHTML(spot.metrics.extra, "非日常度")}</span>
       </div>
       <div class="spot-foot">
         <p class="spot-price"><small>1人あたり目安</small>${yen(spot.price)}〜</p>
@@ -547,9 +553,9 @@ function renderDetail(id){
         <div class="metrics">
           ${metricDefs.map(([label, value, note]) => `
             <div class="metric">
-              <div class="metric-head"><span>${label}</span><strong>${value}</strong></div>
-              <div class="metric-bar" role="img" aria-label="${label} ${value} / 100"><span style="width:${value}%"></span></div>
-              <p>${note}（100点満点）</p>
+              <div class="metric-head"><span>${label}</span>${starsHTML(value, label)}</div>
+              <div class="metric-bar" role="img" aria-label="${label} 5段階中${Math.round(value / 20)}"><span style="width:${value}%"></span></div>
+              <p>${note}（星5段階）</p>
             </div>`).join("")}
         </div>
         <p class="note-box" style="margin-top:1rem">独自指標は、静けさや非日常感を比べやすくするための、編集部によるデモ用のモデル評価です。実測値ではありません。</p>
@@ -806,7 +812,7 @@ function renderCourses(){
               <li><span>日数</span><strong>${esc(course.days)}</strong></li>
               <li><span>目安（1人）</span><strong>${yen(total)}〜</strong></li>
               <li><span>移動</span><strong>${esc(course.access)}</strong></li>
-              <li><span>静けさ</span><strong>${quiet}</strong></li>
+              <li><span>静けさ</span><strong>${starsHTML(quiet, "静けさ")}</strong></li>
             </ul>
             <ol class="course-route">
               ${course.items.map(([id, time, note]) => { const sp = spotById(id); return sp ? `<li><time>${esc(time)}</time><a href="#/spot/${sp.id}">${esc(sp.name)}</a><span>${esc(note)}</span></li>` : ""; }).join("")}

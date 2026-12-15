@@ -640,3 +640,9 @@ body{
 @media (max-width:900px){
   .course-grid{grid-template-columns:1fr}
 }
+
+/* 星5段階の指標 */
+.stars{color:#C98A2D;letter-spacing:.08em;font-size:1rem;white-space:nowrap}
+.stars-empty{color:#D8DCCB}
+.metrics-mini{flex-wrap:wrap;gap:.5rem 1.4rem}
+.metric-head .stars{font-size:1.15rem}
