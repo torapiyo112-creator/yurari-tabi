@@ -1159,3 +1159,7 @@ html,body{overflow-x:hidden}
 
 .spot-body .tag-row{height:42px;flex-wrap:nowrap}
 .spot-body .tag{flex:0 0 auto;white-space:nowrap}
+
+/* セクション間の謎の大きな空間を詰める */
+.section{padding-top:clamp(48px,7vw,84px);padding-bottom:clamp(48px,7vw,84px)}
+#recentSection{padding-bottom:clamp(36px,5vw,56px)}
