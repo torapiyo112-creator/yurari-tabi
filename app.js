@@ -758,53 +758,67 @@ function renderPlanner(){
 
 /* 目的別モデルコース（需要に合わせて選べる） */
 const COURSES = [
-  {id:"girls", purpose:"女子旅", title:"友達と行く、温泉とカフェのご褒美旅",
+  {id:"girls", region:"東北", purpose:"女子旅", title:"友達と行く、温泉とカフェのご褒美旅",
    who:"女性同士・久しぶりに集まる友達と", days:"1泊2日", guests:3, access:"車なしOK・移動少なめ",
    desc:"古民家カフェでゆっくり昼ごはん、温泉で温まって、夜は星空。写真を撮る時間も、おしゃべりの時間もたっぷり取れるコースです。",
    items:[["tanada-cafe","12:00","縁側で昼ごはんと写真時間"],["onsen-sato","15:30","温泉宿でゆっくり"],["hoshi-kogen","20:00","焚き火と星空を眺める"]]},
-  {id:"solo-woman", purpose:"女子旅", title:"女性ひとりで安心、いたわりリセット旅",
+  {id:"solo-woman", region:"東北", purpose:"女子旅", title:"女性ひとりで安心、いたわりリセット旅",
    who:"ひとり旅デビュー・静かに休みたい女性", days:"1泊2日", guests:1, access:"車なしOK・駅から近い順",
    desc:"移動の負担と夜の不安を減らすため、駅から近く人の目がある場所を中心に。温泉と田舎ごはんで、無理なく回復する週末です。",
    items:[["local-line","11:00","無人駅の町を散歩"],["tanada-cafe","12:30","古民家カフェで昼ごはん"],["onsen-sato","15:30","温泉と田舎ごはんで早めに休む"]]},
-  {id:"reset", purpose:"疲れをリセット", title:"金曜の疲れをほどく、温泉1泊リセット",
+  {id:"reset", region:"東北", purpose:"疲れをリセット", title:"金曜の疲れをほどく、温泉1泊リセット",
    who:"仕事で疲れた20〜30代・ひとりでもふたりでも", days:"1泊2日", guests:2, access:"車なしOK・移動少なめ",
    desc:"考えることを減らすために、移動と予定を最小限に。着いたら温泉とごはん、あとは何もしない時間を確保するコースです。",
    items:[["local-line","11:00","ローカル線でゆっくり移動"],["tanada-cafe","12:30","棚田を見ながら昼ごはん"],["onsen-sato","15:30","温泉宿に着いて、まず一風呂"]]},
-  {id:"couple", purpose:"カップル", title:"ふたりで静かに過ごす、星空と温泉の記念日",
+  {id:"couple", region:"信州・高原", purpose:"カップル", title:"ふたりで静かに過ごす、星空と温泉の記念日",
    who:"カップル・記念日や誕生日の週末に", days:"1泊2日", guests:2, access:"車があると便利",
    desc:"写真映えより、ふたりでゆっくり話せる時間を優先。焚き火と星空、朝の古民家カフェで締める、少し特別な週末です。",
    items:[["tanada-cafe","12:00","縁側の席で昼ごはん"],["mori-hideaway","15:00","森の宿でチェックイン"],["hoshi-kogen","19:30","焚き火と星空を眺める"]]},
-  {id:"solo", purpose:"ひとり", title:"ひとりで何もしない、静かな休日",
+  {id:"solo", region:"信州・高原", purpose:"ひとり", title:"ひとりで何もしない、静かな休日",
    who:"ひとり旅・誰にも気を遣わず休みたい人", days:"1泊2日", guests:1, access:"車なしOK",
    desc:"予定を詰め込まないことが目的。川辺でぼーっとし、森の宿で早めに寝る。静けさの指標が高いスポットだけを集めました。",
    items:[["kawabe-yado","11:00","川辺でぼーっとする"],["local-line","14:00","静かな町をぶらぶら散歩"],["mori-hideaway","16:00","森の宿で何もしない夜"]]},
-  {id:"friends", purpose:"友達と", title:"友達と自然で動く、体験多めの週末",
+  {id:"friends", region:"関東近郊", purpose:"友達と", title:"友達と自然で動く、体験多めの週末",
    who:"友達同士・体を動かしてリフレッシュしたい人", days:"1泊2日", guests:3, access:"自転車と徒歩中心",
    desc:"サイクリング、収穫体験、川遊び。休むだけでは物足りない人向けに、笑って動ける体験を中心に組みました。",
    items:[["tanbo-cycling","9:30","田んぼ道をサイクリング"],["hatake-minshuku","15:00","畑で収穫体験と農家ごはん"],["kawabe-yado","翌10:00","川辺で遊んで涼む"]]},
-  {id:"daytrip", purpose:"日帰り・予算控えめ", title:"予算控えめ、日帰りで田舎気分",
+  {id:"daytrip", region:"関東近郊", purpose:"日帰り・予算控えめ", title:"予算控えめ、日帰りで田舎気分",
    who:"まずは気軽に・学生や節約したい週末に", days:"日帰り", guests:2, access:"車なしOK・駅からすぐ",
    desc:"宿泊なしで非日常だけ味わうコース。交通費を除く目安を抑えつつ、田舎ごはんと町歩きでしっかり気分転換できます。",
    items:[["tanbo-cycling","9:30","田んぼ道サイクリング"],["tanada-cafe","12:00","古民家カフェで定食"],["local-line","14:30","無人駅の町を散歩"]]},
-  {id:"winter", purpose:"疲れをリセット", title:"冬の温泉ごもり、雪と囲炉裏の2日間",
+  {id:"winter", region:"北陸", purpose:"疲れをリセット", title:"冬の温泉ごもり、雪と囲炉裏の2日間",
    who:"寒い時期に温まりたい人・静かな冬が好きな人", days:"1泊2日", guests:2, access:"雪道注意・送迎があると安心",
    desc:"雪景色と囲炉裏、雪見露天風呂。冬にしか味わえない静けさと温かさに振り切った、季節限定の過ごし方です。",
    items:[["hatake-minshuku","12:00","農家ごはんで温まる"],["yuki-shuraku","15:00","雪の集落と囲炉裏の宿"],["onsen-sato","翌10:00","朝の温泉で締める"]]}
 ];
 let courseFilter = "全部";
+let courseRegion = "全部";
 function renderCourses(){
   const box = document.getElementById("courseContent");
   if(!box) return;
   const purposes = ["全部", ...new Set(COURSES.map(c => c.purpose))];
-  const list = COURSES.filter(c => courseFilter === "全部" || c.purpose === courseFilter);
+  const regions = ["全部", ...new Set(COURSES.map(c => c.region))];
+  const list = COURSES.filter(c =>
+    (courseFilter === "全部" || c.purpose === courseFilter) &&
+    (courseRegion === "全部" || c.region === courseRegion));
   box.innerHTML = `
     <div class="section-head">
       <h2>どんな週末にしたいですか？</h2>
-      <p>目的で絞り込んで、予算の目安と移動の負担を見比べられます。気に入ったコースは自分のプランにコピーできます。</p>
+      <p>目的と地域で絞り込んで、予算の目安と移動の負担を見比べられます。気に入ったコースは自分のプランにコピーできます。</p>
     </div>
-    <div class="chip-row course-filters" role="group" aria-label="コースの目的で絞り込む">
-      ${purposes.map(p => `<button type="button" class="chip" data-course-filter="${esc(p)}" aria-pressed="${courseFilter===p}">${esc(p)}</button>`).join("")}
+    <div class="course-filter-group">
+      <p class="course-filter-label">目的で探す</p>
+      <div class="chip-row course-filters" role="group" aria-label="コースの目的で絞り込む">
+        ${purposes.map(p => `<button type="button" class="chip" data-course-filter="${esc(p)}" aria-pressed="${courseFilter===p}">${esc(p)}</button>`).join("")}
+      </div>
     </div>
+    <div class="course-filter-group">
+      <p class="course-filter-label">地域で探す</p>
+      <div class="chip-row course-filters" role="group" aria-label="コースの地域で絞り込む">
+        ${regions.map(r => `<button type="button" class="chip" data-course-region="${esc(r)}" aria-pressed="${courseRegion===r}">${esc(r)}</button>`).join("")}
+      </div>
+    </div>
+    ${list.length ? "" : `<div class="empty-state"><h2>条件に合うコースがありません</h2><p>目的か地域を「全部」に戻すと見つかりやすくなります。</p></div>`}
     <div class="course-grid">
       ${list.map(course => {
         const spots = course.items.map(([id]) => spotById(id)).filter(Boolean);
@@ -812,7 +826,7 @@ function renderCourses(){
         const quiet = Math.round(spots.reduce((sum, sp) => sum + sp.metrics.quiet, 0) / spots.length);
         return `<article class="course-card">
           <div class="course-card-photo"><img src="${spots[0].image}" alt="${esc(spots[0].alt)}" loading="lazy">
-            <span class="course-purpose">${esc(course.purpose)}</span></div>
+            <span class="course-purpose">${esc(course.purpose)}・${esc(course.region)}</span></div>
           <div class="course-card-body">
             <h3>${esc(course.title)}</h3>
             <p class="course-who">${esc(course.who)}</p>
@@ -834,6 +848,10 @@ function renderCourses(){
     <p class="course-note">料金は各スポットの1人あたり目安の合計で、交通費は含みません。スポットは架空のモデルです。</p>`;
   box.querySelectorAll("[data-course-filter]").forEach(btn => btn.addEventListener("click", () => {
     courseFilter = btn.dataset.courseFilter;
+    renderCourses();
+  }));
+  box.querySelectorAll("[data-course-region]").forEach(btn => btn.addEventListener("click", () => {
+    courseRegion = btn.dataset.courseRegion;
     renderCourses();
   }));
   box.querySelectorAll("[data-course-copy]").forEach(btn => btn.addEventListener("click", () => {
