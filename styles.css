@@ -720,3 +720,59 @@ body{background:linear-gradient(180deg,#FAF7EF 0%,#EFF4E7 48%,#FAF7EF 100%)}
   #view-search .search-panel{padding:24px 20px}
   #view-search .chip{min-height:52px;padding:.6rem 1.05rem}
 }
+
+/* 透け感と爽快感を足す（2026-12-15） */
+body{
+  background:
+    radial-gradient(900px 520px at 12% -80px, rgba(174,216,190,.55), rgba(174,216,190,0) 62%),
+    radial-gradient(820px 480px at 92% 120px, rgba(183,222,235,.50), rgba(183,222,235,0) 60%),
+    linear-gradient(180deg,#FBFCF6 0%,#EFF7EE 42%,#F7FBF3 100%);
+}
+.site-header{
+  background:rgba(251,252,246,.72);
+  backdrop-filter:blur(16px) saturate(1.25);
+  border-bottom:1px solid rgba(111,143,99,.18);
+}
+.hero-photo img,.page-hero img,.detail-hero img,
+.mood-card img,.season-card img,.spot-photo img,.course-card-photo img{
+  filter:saturate(1.12) brightness(1.05) contrast(1.02);
+}
+.hero::after{
+  background:linear-gradient(180deg,rgba(70,120,95,.10) 0%,rgba(255,255,255,0) 36%,rgba(190,226,205,.12) 62%,rgba(39,59,47,.34) 100%);
+}
+.page-hero::after,.detail-hero::after{
+  background:linear-gradient(180deg,rgba(90,140,115,.08),rgba(39,59,47,.42));
+}
+.search-panel{
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-color:rgba(111,143,99,.34);
+  box-shadow:0 24px 60px rgba(70,120,95,.16);
+}
+.chip{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(8px);
+  border-color:rgba(88,107,82,.48);
+}
+.chip:hover{background:rgba(226,242,226,.92)}
+.btn--primary{
+  background:linear-gradient(135deg,#3E6B4F,#6F9A72);
+  box-shadow:0 12px 28px rgba(62,107,79,.24);
+}
+.btn--primary:hover{background:linear-gradient(135deg,#345C43,#5E8A63)}
+.spot-card,.course-card,.planner-card,.saved-plan-card,.booking-card,.history-card{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-color:rgba(111,143,99,.24);
+  box-shadow:0 16px 44px rgba(70,120,95,.11);
+}
+.course-teaser-panel{
+  background:rgba(251,252,246,.86);
+  backdrop-filter:blur(16px) saturate(1.2);
+}
+.tag{background:rgba(174,216,190,.38);color:#33523B}
+.section-head h1::before,.section-head h2::before{
+  background:linear-gradient(90deg,#8FC7A3,#4C7A5B,#A9D6E5);
+}
+.site-footer{background:linear-gradient(135deg,#2E4A3A,#4C7A5B 62%,#6F9A72)}
+.bottom-nav{background:rgba(255,255,255,.88);backdrop-filter:blur(14px)}
