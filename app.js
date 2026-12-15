@@ -136,6 +136,19 @@ const SPOTS = [
     ]
   }
 ];
+const GOURMET_BY_SPOT = {
+  "mori-hideaway":{dish:"山菜と木の実の森ごはん", desc:"採れたて山菜の天ぷらと、きのこの炊き込みご飯。", price:1800, image:"images/farm-unsplash.jpg"},
+  "tanada-cafe":{dish:"棚田米のおにぎり定食", desc:"棚田で育ったお米と、季節の野菜のおかず。", price:1200, image:"images/kominka.webp"},
+  "kawabe-yado":{dish:"清流の川魚の塩焼き", desc:"川辺で焼く鮎や岩魚と、山の幸の小鉢。", price:2200, image:"images/river-unsplash.jpg"},
+  "hoshi-kogen":{dish:"高原野菜とチーズの夕食", desc:"高原の野菜たっぷりのスープと地元チーズ。", price:2600, image:"images/highland.jpg"},
+  "onsen-sato":{dish:"温泉たまごと地酒の小鉢", desc:"湯上がりにうれしい、温泉たまごと山菜の小鉢。", price:1500, image:"images/onsen-unsplash.jpg"},
+  "tanbo-cycling":{dish:"農家のお母さんの田舎ランチ", desc:"自転車で走ったあとの、野菜たっぷり定食。", price:1100, image:"images/farm-unsplash.jpg"},
+  "hatake-minshuku":{dish:"畑の恵みまるごと朝ごはん", desc:"朝採れ野菜と自家製味噌汁、炊きたてご飯。", price:1300, image:"images/farm-unsplash.jpg"},
+  "local-line":{dish:"駅前食堂の手打ちそば", desc:"無人駅の近くの小さな食堂で味わう手打ちそば。", price:1000, image:"images/train-pexels.jpg"},
+  "yuki-shuraku":{dish:"囲炉裏の鍋と保存食", desc:"雪の夜に囲む鍋と、冬の保存食の小鉢。", price:2800, image:"images/snow-unsplash.jpg"}
+};
+SPOTS.forEach(spot => { spot.gourmet = GOURMET_BY_SPOT[spot.id]; });
+
 
 const MOOD_CARDS = [
   {label:"温泉でゆっくり", sub:"湯気と山並みの中でゆるむ", image:"images/onsen2.jpg", alt:"森に囲まれた露天風呂", activity:"温泉"},
@@ -416,7 +429,7 @@ function filteredSpots(){
     if(state.season && !spot.seasons.includes(state.season)) return false;
     if(state.placeType && spot.type !== state.placeType) return false;
     if(state.keyword){
-      const hay = [spot.name, spot.area, spot.type, spot.description, ...spot.activities].join(" ");
+      const hay = [spot.name, spot.area, spot.type, spot.description, spot.gourmet?.dish || "", spot.gourmet?.desc || "", ...spot.activities].join(" ");
       if(!hay.includes(state.keyword)) return false;
     }
     return true;
@@ -480,6 +493,16 @@ function renderHome(){
     recentGrid.innerHTML = recentSpots.map(spotCardHTML).join("");
     bindFavButtons(recentGrid);
   }
+
+  document.getElementById("gourmetGrid").innerHTML = SPOTS.map(spot => `
+    <a class="gourmet-card reveal" href="#/spot/${spot.id}">
+      <img src="${spot.gourmet.image}" alt="${esc(spot.gourmet.dish)}のイメージ写真" loading="lazy">
+      <span class="gourmet-card-body">
+        <strong>${esc(spot.gourmet.dish)}</strong>
+        <span>${esc(spot.gourmet.desc)}</span>
+        <span class="gourmet-meta">${esc(spot.name)}・目安 ${yen(spot.gourmet.price)}</span>
+      </span>
+    </a>`).join("");
 
   document.getElementById("seasonGrid").innerHTML = SEASON_CARDS.map(card => `
     <button type="button" class="season-card reveal" data-season="${card.season}"
@@ -598,6 +621,15 @@ function renderDetail(id){
             </div>`).join("")}
         </div>
         <p class="note-box" style="margin-top:1rem">独自指標は、静けさや非日常感を比べやすくするための、編集部によるデモ用のモデル評価です。実測値ではありません。</p>
+        <h2>旅先グルメ</h2>
+        <div class="detail-gourmet">
+          <img src="${spot.gourmet.image}" alt="${esc(spot.gourmet.dish)}のイメージ写真" loading="lazy">
+          <div>
+            <h3>${esc(spot.gourmet.dish)}</h3>
+            <p>${esc(spot.gourmet.desc)}</p>
+            <p class="gourmet-meta">1人あたり目安 ${yen(spot.gourmet.price)}（架空モデルのデモ表示です）</p>
+          </div>
+        </div>
         <h2>おすすめの過ごし方</h2>
         <ol class="timeline">
           ${spot.timeline.map(([time, text]) => `<li><time>${esc(time)}</time><div><p>${esc(text)}</p></div></li>`).join("")}
