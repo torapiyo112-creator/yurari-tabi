@@ -1209,3 +1209,35 @@ body{color:#3A4038;line-height:1.75}
 /* 波の下の色をなくし、真ん中の淡い緑を全体の背景色にする（波はそのまま） */
 body{background:#EDF6E8}
 .section,.photo-strip-section{background:transparent}
+
+/* 季節のおすすめ：カードではなく、左右の空白なしの縦長写真の並びに */
+.season-section{max-width:none;padding-left:0;padding-right:0}
+.season-section .section-head{max-width:1080px;margin-left:auto;margin-right:auto;padding:0 clamp(20px,5vw,44px)}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.season-card{border-radius:0;box-shadow:none;min-height:560px;aspect-ratio:3/4.4}
+.season-card img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){
+  .season-grid{grid-template-columns:repeat(2,1fr)}
+  .season-card{min-height:420px}
+}
+/* 季節のページ */
+.season-hero{position:relative;height:72svh;min-height:480px;overflow:hidden}
+.season-hero img{width:100%;height:100%;object-fit:cover}
+.season-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,51,37,.18),transparent 40%,rgba(22,51,37,.55))}
+.season-hero-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,64px);color:#fff}
+.season-hero-copy h1{font-size:clamp(34px,5vw,56px);color:#fff;text-shadow:0 2px 16px rgba(22,51,37,.55)}
+.season-hero-copy p{color:#fff;text-shadow:0 1px 10px rgba(22,51,37,.55)}
+.season-intro{max-width:760px;font-size:1.05rem;line-height:1.95;margin:0 0 2rem}
+.season-points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:3rem}
+.season-point{background:rgba(255,255,255,.75);border:1px solid rgba(31,70,51,.14);border-radius:18px;padding:20px 22px;font-weight:700;color:var(--forest)}
+.season-others-head{margin-top:3rem}
+.season-others{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.season-other{position:relative;display:block;aspect-ratio:3/3.4;overflow:hidden;color:#fff;text-decoration:none}
+.season-other img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.season-other:hover img{transform:scale(1.05)}
+.season-other span{position:absolute;left:20px;right:20px;bottom:18px;font-family:var(--font-head);font-size:1.25rem;font-weight:700;text-shadow:0 2px 12px rgba(22,51,37,.6)}
+@media (max-width:820px){
+  .season-points{grid-template-columns:1fr}
+  .season-others{grid-template-columns:1fr}
+  .season-other{aspect-ratio:16/9}
+}

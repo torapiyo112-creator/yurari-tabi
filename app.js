@@ -506,19 +506,62 @@ function renderHome(){
 
   document.getElementById("seasonGrid").innerHTML = SEASON_CARDS.map(card => `
     <button type="button" class="season-card reveal" data-season="${card.season}"
-      aria-label="${card.season}のおすすめ旅先を探す">
+      aria-label="${card.season}の旅のページを見る">
       <img src="${card.image}" alt="${esc(card.alt)}" loading="lazy">
       <span class="season-card-text"><strong>${esc(card.label)}</strong><span>${esc(card.sub)}</span></span>
     </button>`).join("");
   document.querySelectorAll("[data-season]").forEach(btn => {
     btn.addEventListener("click", () => {
-      state.season = btn.dataset.season;
-      refreshSearchForms();
-      location.hash = "#/search";
-      renderResults();
-      showToast(btn.dataset.season + "のおすすめを表示しています");
+      location.hash = "#/season/" + encodeURIComponent(btn.dataset.season);
     });
   });
+}
+
+
+/* 季節のページ */
+const SEASON_PAGES = {
+  "春":{title:"春の里山を歩く", lead:"桜と田んぼ、水の入った棚田。", image:"images/cherry.webp",
+    intro:"山の雪がほどけて、里に色が戻ってくる季節。棚田に水が入り、桜の下を歩くだけで気持ちがゆるみます。朝は少し肌寒いので、羽織れる上着があると安心です。",
+    points:["桜と棚田の水鏡を眺める","古民家カフェで春野菜のランチ","川沿いをゆっくり散歩する"]},
+  "夏":{title:"涼しい森と川へ", lead:"木陰と清流で涼をとる。", image:"images/river-unsplash.jpg",
+    intro:"街の暑さから離れて、森の木陰と清流の音に包まれる季節。川辺で足を浸したり、高原の風の中で星空を眺めたり。夏の夜は意外と冷えるので、薄手の長袖も一緒に。",
+    points:["清流で川遊びと深呼吸","高原で満天の星空を見る","朝採れ野菜の朝ごはんを味わう"]},
+  "秋":{title:"色づく山で過ごす", lead:"紅葉の集落と温泉。", image:"images/autumn-pexels.webp",
+    intro:"山が赤や黄色に染まり、空気が澄んでいく季節。紅葉の集落を歩いて、温泉でほっと温まる。実りの秋は、田舎ごはんもいちばんおいしい時期です。",
+    points:["紅葉に囲まれた集落を歩く","温泉と湯気の里で温まる","新米と山の幸のごはんを楽しむ"]},
+  "冬":{title:"温泉と静かな冬", lead:"雪景色と囲炉裏の温かさ。", image:"images/snow-unsplash.jpg",
+    intro:"雪に包まれた集落は、音まで静かになる季節。囲炉裏の火を眺めながら鍋を囲み、温泉で芯から温まる。何もしない贅沢が、いちばん似合う時期です。",
+    points:["雪景色の中で温泉に浸かる","囲炉裏の鍋と保存食を味わう","静かな集落で何もしない時間を過ごす"]}
+};
+function renderSeason(season){
+  const page = SEASON_PAGES[season] || SEASON_PAGES["春"];
+  const spots = SPOTS.filter(spot => spot.seasons.includes(season));
+  const others = SEASON_CARDS.filter(card => card.season !== season);
+  document.getElementById("seasonContent").innerHTML = `
+    <div class="season-hero">
+      <img src="${page.image}" alt="">
+      <div class="season-hero-copy">
+        <p class="panel-kicker">${esc(season)}の旅</p>
+        <h1>${esc(page.title)}</h1>
+        <p>${esc(page.lead)}</p>
+      </div>
+    </div>
+    <div class="section season-page">
+      <p class="season-intro">${esc(page.intro)}</p>
+      <div class="season-points">
+        ${page.points.map(point => `<div class="season-point">${esc(point)}</div>`).join("")}
+      </div>
+      <div class="section-head"><h2>${esc(season)}におすすめの旅先</h2>
+      <p>この季節に気持ちよく過ごせる場所を集めました。</p></div>
+      <div class="spot-grid">${spots.map(spotCardHTML).join("")}</div>
+      <div class="section-head season-others-head"><h2>ほかの季節も見る</h2></div>
+      <div class="season-others">
+        ${others.map(card => `<a class="season-other" href="#/season/${encodeURIComponent(card.season)}">
+          <img src="${card.image}" alt="${esc(card.alt)}" loading="lazy">
+          <span>${esc(card.label)}</span></a>`).join("")}
+      </div>
+    </div>`;
+  bindFavButtons(document.getElementById("seasonContent"));
 }
 
 /* 空き状況モック（日付とスポットから決定的に生成） */
@@ -1187,6 +1230,7 @@ function currentView(){
   if(hash.startsWith("#/search")) return "search";
   if(hash.startsWith("#/spot/")) return "detail";
   if(hash.startsWith("#/course")) return "course";
+  if(hash.startsWith("#/season/")) return "season";
   if(hash.startsWith("#/favorites")) return "favorites";
   if(hash.startsWith("#/booking")) return "booking";
   return "home";
@@ -1194,7 +1238,7 @@ function currentView(){
 function route(){
   const view = currentView();
   const hash = location.hash || "#/";
-  ["home","search","detail","course","favorites","booking"].forEach(name => {
+  ["home","search","detail","course","season","favorites","booking"].forEach(name => {
     document.getElementById("view-" + name).hidden = name !== view;
   });
   document.body.dataset.view = view;
@@ -1205,6 +1249,7 @@ function route(){
   if(view === "search") renderResults();
   if(view === "detail") renderDetail(decodeURIComponent(hash.replace("#/spot/","")));
   if(view === "course") renderCourses();
+  if(view === "season") renderSeason(decodeURIComponent(hash.replace("#/season/","")));
   if(view === "favorites") renderFavorites();
   if(view === "booking") renderBooking();
   window.scrollTo({top:0});
