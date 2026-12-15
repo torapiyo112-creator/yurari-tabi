@@ -926,3 +926,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(31,70,51,.35);bor
   box-shadow:0 16px 36px rgba(22,51,37,.35);
 }
 .back-to-top:hover{background:var(--forest-dark)}
+
+/* 詳細ページ：写真ギャラリーと空き状況のはみ出し修正 */
+.detail-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:1rem 0 2rem}
+.detail-gallery-item{position:relative;margin:0;height:230px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(39,59,47,.16)}
+.detail-gallery-item img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) brightness(1.05);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.detail-gallery-item:hover img{transform:scale(1.08)}
+.detail-gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(22,51,37,.62))}
+.detail-gallery-item figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.detail-side-photo{width:100%;height:170px;object-fit:cover;border-radius:18px;display:block;margin-bottom:1rem;filter:saturate(1.12) brightness(1.05)}
+.availability{grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+.avail-day{min-width:0;padding:.5rem .1rem;font-size:.85rem;line-height:1.35}
+.avail-day span,.avail-day small{display:block;white-space:nowrap}
+.avail-day small{font-size:.78rem;color:var(--deep-sage)}
+@media (max-width:640px){
+  .detail-gallery{grid-template-columns:1fr}
+  .detail-gallery-item{height:200px}
+}

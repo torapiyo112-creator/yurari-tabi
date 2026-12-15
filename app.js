@@ -544,10 +544,22 @@ function renderDetail(id){
     const week = ["日","月","火","水","木","金","土"][d.getDay()];
     return `<button type="button" class="avail-day" data-avail-date="${iso}" ${a.ok ? "" : "disabled"}
       aria-pressed="${detailSelectedDate === iso}" aria-label="${formatDateJP(iso)} ${a.label}">
-      <span>${d.getMonth()+1}/${d.getDate()}（${week}）</span><strong class="${a.cls}">${a.mark}</strong>
+      <span>${d.getMonth()+1}/${d.getDate()}</span><small>（${week}）</small><strong class="${a.cls}">${a.mark}</strong>
     </button>`;
   }).join("");
 
+  const ACTIVITY_IMAGES = {
+    "焚き火":"images/stars-unsplash.jpg", "星空":"images/stars-unsplash.jpg",
+    "温泉":"images/onsen-unsplash.jpg", "ハイキング":"images/highland.jpg",
+    "川遊び":"images/river-unsplash.jpg", "古民家カフェ":"images/kominka.webp",
+    "農業体験":"images/farm-unsplash.jpg", "サイクリング":"images/cycling.jpg",
+    "田舎ごはん":"images/farm-unsplash.jpg", "何もしない":"images/highland.jpg"
+  };
+  const galleryHTML = spot.activities.slice(0,3).map(act => `
+    <figure class="detail-gallery-item">
+      <img src="${ACTIVITY_IMAGES[act] || spot.image}" alt="${esc(act)}のイメージ写真" loading="lazy">
+      <figcaption>${esc(act)}</figcaption>
+    </figure>`).join("");
   container.innerHTML = `
     <div class="detail-hero">
       <img src="${spot.image}" alt="${esc(spot.alt)}">
@@ -572,6 +584,8 @@ function renderDetail(id){
           <div><dt>1人あたり目安料金</dt><dd>${yen(spot.price)}〜</dd></div>
           <div><dt>向いている気分</dt><dd>${spot.moods.join("・")}</dd></div>
         </dl>
+        <h2>写真で見る、ここでの過ごし方</h2>
+        <div class="detail-gallery">${galleryHTML}</div>
         <h2>ここでできること</h2>
         <div class="tag-row">${spot.activities.map(a => '<span class="tag">' + esc(a) + "</span>").join("")}</div>
         <h2>ゆらり旅の独自指標</h2>
@@ -601,6 +615,7 @@ function renderDetail(id){
         </div>
       </div>
       <aside class="detail-side" aria-label="空き状況と予約">
+        <img class="detail-side-photo" src="${spot.image}" alt="${esc(spot.alt)}" loading="lazy">
         <h2>空き状況の目安</h2>
         <p class="solo-comfort">女性ひとりでも過ごしやすい目安 ${starsHTML((spot.metrics.quiet + spot.metrics.few) / 2, "女性ひとりでも過ごしやすい目安")}</p>
         <p>今後14日間のデモ表示です。日付を選ぶと、予約デモに引き継がれます。</p>
