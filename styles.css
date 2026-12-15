@@ -1134,3 +1134,28 @@ html,body{overflow-x:hidden}
   from{background-position:0 0,0 100%,0 0}
   to{background-position:1440px 0,-1440px 100%,0 0}
 }
+
+/* 最近見た旅先を普通の横スライドにして、カードの高さを完全にそろえる */
+#recentGrid{
+  display:flex;gap:28px;overflow-x:auto;overflow-y:hidden;
+  padding:8px 4px 20px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+}
+#recentGrid .spot-card{
+  flex:0 0 calc((100% - 56px) / 3);
+  scroll-snap-align:start;
+}
+.spot-area{height:2.7em;overflow:hidden}
+.spot-name{height:2.9em;overflow:hidden}
+.spot-catch{height:3.2em;overflow:hidden}
+.spot-body .tag-row{height:92px;overflow:hidden}
+.metrics-mini{height:3.4em;overflow:hidden}
+@media (max-width:900px){
+  #recentGrid .spot-card{flex-basis:calc((100% - 20px) / 2)}
+}
+@media (max-width:560px){
+  #recentGrid .spot-card{flex-basis:84%}
+}
+
+.spot-body .tag-row{height:42px;flex-wrap:nowrap}
+.spot-body .tag{flex:0 0 auto;white-space:nowrap}
