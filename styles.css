@@ -1205,3 +1205,7 @@ body{color:#3A4038;line-height:1.75}
 /* トップ画像のキャッチコピーを確実に前面に出す */
 .hero-copy{position:absolute;z-index:3;color:#fff}
 .hero-copy h1,.hero-kicker,.hero-sub{color:#fff;text-shadow:0 2px 16px rgba(22,51,37,.55)}
+
+/* 波の下の色をなくし、真ん中の淡い緑を全体の背景色にする（波はそのまま） */
+body{background:#EDF6E8}
+.section,.photo-strip-section{background:transparent}
