@@ -1241,3 +1241,12 @@ body{background:#EDF6E8}
   .season-others{grid-template-columns:1fr}
   .season-other{aspect-ratio:16/9}
 }
+
+/* キャッチコピーをトップ写真の中に収める */
+.hero-copy{
+  top:0;bottom:auto;height:88svh;min-height:620px;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+}
+@media (max-width:640px){
+  .hero-copy{height:72svh;min-height:520px}
+}
