@@ -1026,3 +1026,18 @@ html,body{overflow-x:hidden}
 .spot-body .tag{padding:.32rem .75rem;font-size:.85rem}
 .metrics-mini{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.92rem}
 .spot-foot{margin-top:auto;padding-top:.8rem}
+
+/* 最近見た旅先：1行に3列見せて横スクロール */
+#recentGrid{
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 56px) / 3);
+  gap:28px;overflow-x:auto;padding:6px 2px 18px;
+  scroll-snap-type:x mandatory;scrollbar-width:thin;
+}
+#recentGrid .spot-card{scroll-snap-align:start;height:100%}
+@media (max-width:900px){
+  #recentGrid{grid-auto-columns:calc((100% - 20px) / 2);gap:20px}
+}
+@media (max-width:560px){
+  #recentGrid{grid-auto-columns:84%}
+}
