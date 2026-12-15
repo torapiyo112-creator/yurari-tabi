@@ -1,0 +1,919 @@
+"use strict";
+/* ゆらり旅（ポートフォリオ用デモ）
+   スポットはすべて架空のモデルです。実在の宿・事業者ではありません。 */
+
+const ACTIVITIES = ["焚き火","星空","温泉","ハイキング","川遊び","古民家カフェ","農業体験","サイクリング","田舎ごはん","何もしない"];
+const MOODS = ["とにかく癒やされたい","自然の中で動きたい","日常から離れたい"];
+const SEASONS = ["春","夏","秋","冬"];
+const PLACE_TYPES = ["森","山","水辺","里山"];
+const DAY_OPTIONS = ["日帰り","1泊2日","2泊以上"];
+
+const SPOTS = [
+  {
+    id:"mori-hideaway", name:"森の小さな隠れ家", area:"信州の里山（架空モデル）", type:"森",
+    catch:"木々に囲まれて、何もしない休日を。",
+    desc:"森の奥にある小さな宿をイメージしたモデルスポット。露天風呂の湯気と木漏れ日の中で、予定を決めずに過ごす時間を紹介します。夜は焚き火と星空が楽しめる想定です。",
+    activities:["焚き火","星空","温泉","何もしない"], moods:["とにかく癒やされたい","日常から離れたい"],
+    seasons:["春","夏","秋"], days:["1泊2日","2泊以上"], price:12000,
+    image:"images/onsen2.jpg", alt:"森に囲まれた露天風呂と山並み",
+    metrics:{quiet:92,green:96,few:85,extra:90},
+    timeline:[["15:00","森の中の宿に到着。まずはお茶でひと息"],["16:00","川沿いの小道をゆっくり散歩"],["18:00","焚き火を囲んで夕ごはん"],["21:00","露天風呂のあと、星空を眺める"],["翌朝","鳥の声を聞きながら、のんびり朝ごはん"]],
+    plans:[
+      {id:"standard",name:"素泊まり・ゆったりプラン",desc:"お部屋と露天風呂のみ。食事は近くの食堂で自由にどうぞ。",price:12000},
+      {id:"meals",name:"夕食・朝食付きプラン",desc:"地元の野菜を使った夕食と、炊きたてごはんの朝食付き。",price:16000}
+    ]
+  },
+  {
+    id:"tanada-cafe", name:"棚田が見える古民家カフェ", area:"越後の里山（架空モデル）", type:"里山",
+    catch:"縁側で、棚田と山並みを眺める昼下がり。",
+    desc:"古民家を改装したカフェと小さな宿のモデル。棚田の景色を眺めながら地元の定食を食べ、田んぼ道を散歩する、日帰りでも楽しめる過ごし方です。",
+    activities:["古民家カフェ","田舎ごはん","何もしない","農業体験"], moods:["とにかく癒やされたい","日常から離れたい"],
+    seasons:["春","夏","秋"], days:["日帰り","1泊2日"], price:6500,
+    image:"images/kominka.webp", alt:"田んぼと山に囲まれた古民家",
+    metrics:{quiet:84,green:90,few:78,extra:82},
+    timeline:[["11:30","古民家カフェに到着。縁側の席へ"],["12:00","地元野菜の定食をゆっくり味わう"],["13:30","棚田のあぜ道を散歩"],["15:00","手作りジャムのおみやげ選び"],["16:00","夕方の光の中で帰路へ"]],
+    plans:[
+      {id:"day",name:"日帰り・昼ごはんプラン",desc:"定食とドリンク、田んぼ道の案内マップ付き。",price:6500},
+      {id:"stay",name:"1泊・農家ごはんプラン",desc:"夕食と朝食付き。翌朝は畑の見学もできます。",price:11800}
+    ]
+  },
+  {
+    id:"kawabe-yado", name:"川辺でぼーっとする山あいの宿", area:"飛騨の山あい（架空モデル）", type:"水辺",
+    catch:"清流の音を聞きながら、足を水につける夏。",
+    desc:"山あいの清流沿いにある宿のモデル。川遊びや水辺の散歩、木陰での昼寝など、夏に涼しく過ごすための小さな旅を提案します。",
+    activities:["川遊び","ハイキング","何もしない"], moods:["自然の中で動きたい","とにかく癒やされたい"],
+    seasons:["夏","春"], days:["日帰り","1泊2日"], price:9800,
+    image:"images/river-unsplash.jpg", alt:"山々に囲まれた清流の谷",
+    metrics:{quiet:88,green:94,few:82,extra:86},
+    timeline:[["10:00","川辺に到着。まずは深呼吸"],["11:00","浅瀬で川遊びと水切り"],["12:30","木陰でおにぎりの昼ごはん"],["15:00","宿で昼寝、起きたら川沿い散歩"],["18:30","地元の川魚と山菜の夕ごはん"]],
+    plans:[
+      {id:"day",name:"日帰り・川辺プラン",desc:"更衣スペースと昼ごはん、タオル付き。",price:6800},
+      {id:"stay",name:"1泊・清流プラン",desc:"夕食・朝食付き。翌朝の川霧も見どころです。",price:12800}
+    ]
+  },
+  {
+    id:"hoshi-kogen", name:"星降る高原の小さな宿", area:"八ヶ岳山麓のイメージ（架空モデル）", type:"山",
+    catch:"焚き火のあとは、満天の星空。",
+    desc:"標高の高い高原にある小さな宿のモデル。昼は草原を歩き、夜は焚き火と星空観察。街の明かりから離れた夜の静けさが魅力です。",
+    activities:["星空","焚き火","ハイキング"], moods:["日常から離れたい","自然の中で動きたい"],
+    seasons:["夏","秋"], days:["1泊2日"], price:13500,
+    image:"images/stars-unsplash.jpg", alt:"天の川の下に光るテントと星空",
+    metrics:{quiet:95,green:88,few:90,extra:94},
+    timeline:[["14:00","高原の宿に到着。草原を散歩"],["16:30","夕日の見える丘までハイキング"],["19:00","温かいシチューの夕ごはん"],["20:30","焚き火と星空観察"],["翌朝","朝霧の高原でコーヒー"]],
+    plans:[
+      {id:"standard",name:"星空観察プラン",desc:"夕食・朝食と、星空の案内付き。",price:13500},
+      {id:"tent",name:"テント泊プラン",desc:"庭のテントサイトで一泊。焚き火セット付き。",price:9800}
+    ]
+  },
+  {
+    id:"onsen-sato", name:"温泉と湯気の里", area:"東北の温泉郷のイメージ（架空モデル）", type:"里山",
+    catch:"湯気の向こうに山並み。何度でも入りたくなる湯。",
+    desc:"小さな温泉郷にある宿のモデル。露天風呂と田舎ごはん、集落の散歩を組み合わせて、体を温めてゆるむ週末を提案します。",
+    activities:["温泉","田舎ごはん","何もしない"], moods:["とにかく癒やされたい"],
+    seasons:["秋","冬","春"], days:["1泊2日","2泊以上"], price:15800,
+    image:"images/onsen-unsplash.jpg", alt:"湯気の立つ露天風呂と木造の湯屋",
+    metrics:{quiet:86,green:82,few:74,extra:84},
+    timeline:[["15:00","温泉宿に到着。まず一風呂"],["16:30","集落を散歩して足湯へ"],["18:30","地元の食材の夕ごはん"],["20:30","夜の露天風呂で星を眺める"],["翌朝","朝風呂と、ゆっくり朝ごはん"]],
+    plans:[
+      {id:"standard",name:"1泊・温泉満喫プラン",desc:"夕食・朝食付き。貸切風呂を1回利用できます。",price:15800},
+      {id:"long",name:"連泊・湯治気分プラン",desc:"2泊以上向け。夕食は日替わり、洗濯機も使えます。",price:14200}
+    ]
+  },
+  {
+    id:"tanbo-cycling", name:"田んぼ道サイクリングの里", area:"関東近郊の農村のイメージ（架空モデル）", type:"里山",
+    catch:"田んぼと山を眺めながら、のんびり自転車。",
+    desc:"田んぼ道を自転車で巡る日帰り旅のモデル。古民家カフェや直売所に寄り道しながら、風を感じて走る気持ちよさを紹介します。",
+    activities:["サイクリング","田舎ごはん","古民家カフェ"], moods:["自然の中で動きたい"],
+    seasons:["春","夏","秋"], days:["日帰り"], price:4800,
+    image:"images/cycling.jpg", alt:"田んぼ道に停めた自転車と山並み",
+    metrics:{quiet:76,green:92,few:70,extra:78},
+    timeline:[["9:30","駅前で自転車を借りて出発"],["10:30","田んぼ道を走って直売所へ"],["12:00","古民家カフェで昼ごはん"],["14:00","川沿いの道をのんびり帰る"],["15:30","駅前でお茶をして解散"]],
+    plans:[
+      {id:"day",name:"日帰りサイクリングプラン",desc:"自転車レンタルと昼ごはん、案内マップ付き。",price:4800},
+      {id:"guide",name:"案内人つきプラン",desc:"地元の案内人と一緒に、寄り道多めで巡ります。",price:7500}
+    ]
+  },
+  {
+    id:"hatake-minshuku", name:"畑の恵みを味わう農家民宿", area:"信州の農村のイメージ（架空モデル）", type:"里山",
+    catch:"収穫した野菜が、そのまま夕ごはんに。",
+    desc:"農家民宿のモデル。畑仕事を少しだけ手伝い、採れたての野菜を食べる。土に触れる時間と、素朴なごはんの温かさが魅力です。",
+    activities:["農業体験","田舎ごはん","何もしない"], moods:["自然の中で動きたい","とにかく癒やされたい"],
+    seasons:["春","夏","秋","冬"], days:["1泊2日"], price:8900,
+    image:"images/farm-unsplash.jpg", alt:"山を背景に広がる野菜畑",
+    metrics:{quiet:82,green:89,few:80,extra:80},
+    timeline:[["14:00","農家民宿に到着。畑を見学"],["15:30","野菜の収穫をお手伝い"],["18:00","採れたて野菜の夕ごはん"],["20:00","縁側でお茶と星空"],["翌朝","朝の畑仕事と朝ごはん"]],
+    plans:[
+      {id:"standard",name:"農業体験プラン",desc:"収穫体験と夕食・朝食付き。野菜のおみやげ付き。",price:8900},
+      {id:"relax",name:"のんびり滞在プラン",desc:"体験は自由参加。縁側でのんびり過ごせます。",price:8200}
+    ]
+  },
+  {
+    id:"local-line", name:"ローカル線で行く無人駅の町", area:"山陰の小さな町のイメージ（架空モデル）", type:"里山",
+    catch:"一両編成に揺られて、静かな町へ。",
+    desc:"ローカル線の無人駅から歩いて巡る町のモデル。古民家カフェや小さな商店街、川沿いの道など、ゆっくりした時間の流れる場所を紹介します。",
+    activities:["古民家カフェ","何もしない","サイクリング","田舎ごはん"], moods:["日常から離れたい","とにかく癒やされたい"],
+    seasons:["春","秋","冬"], days:["日帰り","1泊2日"], price:7200,
+    image:"images/train-pexels.jpg", alt:"山あいの駅に停まる黄色い列車",
+    metrics:{quiet:90,green:84,few:88,extra:88},
+    timeline:[["10:20","無人駅に到着。駅舎でひと息"],["11:00","商店街をぶらぶら散歩"],["12:30","古民家カフェで昼ごはん"],["14:30","川沿いの道をサイクリング"],["16:40","夕方の列車で帰路へ"]],
+    plans:[
+      {id:"day",name:"日帰り・町歩きプラン",desc:"自転車レンタルと昼ごはん、町歩きマップ付き。",price:7200},
+      {id:"stay",name:"1泊・駅前民宿プラン",desc:"夕食・朝食付き。夜の静かな町も楽しめます。",price:10900}
+    ]
+  },
+  {
+    id:"yuki-shuraku", name:"雪の集落と囲炉裏の宿", area:"北陸の山村のイメージ（架空モデル）", type:"山",
+    catch:"雪に包まれた集落で、囲炉裏を囲む夜。",
+    desc:"雪深い山村の宿のモデル。囲炉裏の火と温かい鍋、雪景色の散歩。冬ならではの静けさと温かさを味わう旅を提案します。",
+    activities:["温泉","田舎ごはん","何もしない","星空"], moods:["とにかく癒やされたい","日常から離れたい"],
+    seasons:["冬"], days:["1泊2日","2泊以上"], price:14200,
+    image:"images/snow-unsplash.jpg", alt:"雪に包まれた合掌造りの集落",
+    metrics:{quiet:94,green:78,few:86,extra:92},
+    timeline:[["15:00","雪の集落の宿に到着"],["16:00","雪景色の集落を散歩"],["18:30","囲炉裏を囲んで鍋の夕ごはん"],["20:30","雪見露天風呂へ"],["翌朝","雪の朝の静けさと朝ごはん"]],
+    plans:[
+      {id:"standard",name:"雪見プラン",desc:"囲炉裏の夕食と朝食、長靴の貸し出し付き。",price:14200},
+      {id:"long",name:"連泊・雪籠もりプラン",desc:"2泊以上向け。何もしない時間をたっぷりと。",price:12800}
+    ]
+  }
+];
+
+const MOOD_CARDS = [
+  {label:"温泉でゆっくり", sub:"湯気と山並みの中でゆるむ", image:"images/onsen2.jpg", alt:"森に囲まれた露天風呂", activity:"温泉"},
+  {label:"焚き火を楽しむ", sub:"火を囲んで、星空を眺める", image:"images/stars-unsplash.jpg", alt:"星空の下のテント", activity:"焚き火"},
+  {label:"川辺でぼーっと", sub:"清流の音を聞きながら休む", image:"images/river-unsplash.jpg", alt:"山々に囲まれた清流", activity:"川遊び"},
+  {label:"何もしない", sub:"予定を決めない贅沢な時間", image:"images/highland.jpg", alt:"花の咲く高原と緑の山", activity:"何もしない"}
+];
+
+const SEASON_CARDS = [
+  {season:"春", label:"春の里山を歩く", sub:"桜と田んぼ、水の入った棚田", image:"images/cherry.webp", alt:"桜並木と川"},
+  {season:"夏", label:"涼しい森と川へ", sub:"木陰と清流で涼をとる", image:"images/river-unsplash.jpg", alt:"山々に囲まれた清流"},
+  {season:"秋", label:"色づく山で過ごす", sub:"紅葉の集落と温泉", image:"images/autumn-pexels.webp", alt:"紅葉に囲まれた集落"},
+  {season:"冬", label:"温泉と静かな冬", sub:"雪景色と囲炉裏の温かさ", image:"images/snow-unsplash.jpg", alt:"雪に包まれた集落"}
+];
+
+/* 状態 */
+const state = {
+  mood:"", activities:new Set(), days:"", budget:"",
+  date:"", guests:2, season:"", placeType:"", sort:"recommend"
+};
+let favorites = loadJSON("yurariFavorites", []);
+let booking = null;
+
+function loadJSON(key, fallback){
+  try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){/* 保存できない環境では何もしない */}
+}
+function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function spotById(id){ return SPOTS.find(s => s.id === id); }
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function formatDateJP(iso){
+  if(!iso) return "未定";
+  const d = new Date(iso + "T00:00:00");
+  const week = ["日","月","火","水","木","金","土"][d.getDay()];
+  return d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日（" + week + "）";
+}
+let toastTimer = null;
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+
+/* お気に入り */
+function isFavorite(id){ return favorites.includes(id); }
+function toggleFavorite(id){
+  if(isFavorite(id)){
+    favorites = favorites.filter(f => f !== id);
+    showToast("お気に入りから外しました");
+  }else{
+    favorites.push(id);
+    showToast("お気に入りに保存しました");
+  }
+  saveJSON("yurariFavorites", favorites);
+  updateFavCount();
+  document.querySelectorAll("[data-fav-btn]").forEach(btn => {
+    const on = isFavorite(btn.dataset.favBtn);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "♥" : "♡";
+    btn.setAttribute("aria-label", on ? "お気に入りから外す" : "お気に入りに保存する");
+  });
+  if(currentView() === "favorites") renderFavorites();
+}
+function updateFavCount(){
+  const el = document.getElementById("favCount");
+  el.textContent = favorites.length ? "(" + favorites.length + ")" : "";
+}
+
+/* スポットカード */
+function spotCardHTML(spot){
+  const fav = isFavorite(spot.id);
+  const tags = spot.activities.slice(0,3).map(a => '<span class="tag">' + esc(a) + "</span>").join("");
+  return `
+  <article class="spot-card reveal">
+    <div class="spot-photo">
+      <img src="${spot.image}" alt="${esc(spot.alt)}" loading="lazy">
+      <button type="button" class="fav-btn" data-fav-btn="${spot.id}" aria-pressed="${fav}"
+        aria-label="${fav ? "お気に入りから外す" : "お気に入りに保存する"}">${fav ? "♥" : "♡"}</button>
+    </div>
+    <div class="spot-body">
+      <p class="spot-area">${esc(spot.area)}・${esc(spot.type)}</p>
+      <h3 class="spot-name"><a href="#/spot/${spot.id}">${esc(spot.name)}</a></h3>
+      <p class="spot-catch">${esc(spot.catch)}</p>
+      <div class="tag-row">${tags}</div>
+      <div class="metrics-mini">
+        <span>静けさ <strong>${spot.metrics.quiet}</strong></span>
+        <span>非日常度 <strong>${spot.metrics.extra}</strong></span>
+      </div>
+      <div class="spot-foot">
+        <p class="spot-price"><small>1人あたり目安</small>${yen(spot.price)}〜</p>
+        <a class="spot-link" href="#/spot/${spot.id}">詳しく見る →</a>
+      </div>
+    </div>
+  </article>`;
+}
+function bindFavButtons(root){
+  root.querySelectorAll("[data-fav-btn]").forEach(btn => {
+    btn.addEventListener("click", () => toggleFavorite(btn.dataset.favBtn));
+  });
+}
+
+/* 検索フォーム（トップと検索ページで共通） */
+function chipGroupHTML(name, options, selected, multi){
+  return options.map(opt => {
+    const on = multi ? selected.has(opt) : selected === opt;
+    return `<button type="button" class="chip" data-chip-group="${name}" data-chip-value="${esc(opt)}" aria-pressed="${on}">${esc(opt)}</button>`;
+  }).join("");
+}
+function searchFormHTML(prefix){
+  return `
+  <form class="search-panel" id="${prefix}Form" aria-label="旅先検索">
+    <h2>旅先を探す</h2>
+    <p class="search-lead">今、どんな旅がしたいですか？気分やしたいことから探せます。</p>
+    <fieldset class="field">
+      <legend>今の気分 <span class="optional">（任意・1つ）</span></legend>
+      <div class="chip-row" data-chip-area="mood">${chipGroupHTML("mood", MOODS, state.mood, false)}</div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>したいこと <span class="optional">（複数選べます）</span></legend>
+      <div class="chip-row" data-chip-area="activities">${chipGroupHTML("activities", ACTIVITIES, state.activities, true)}</div>
+    </fieldset>
+    <div class="search-grid-2">
+      <fieldset class="field">
+        <legend>日数</legend>
+        <div class="chip-row" data-chip-area="days">${chipGroupHTML("days", DAY_OPTIONS, state.days, false)}</div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>予算（1人あたり）</legend>
+        <div class="chip-row" data-chip-area="budget">${chipGroupHTML("budget", ["1万円以内","2万円以内","3万円以内"], state.budget, false)}</div>
+      </fieldset>
+    </div>
+    <button type="button" class="details-toggle" data-details-toggle aria-expanded="false">もっと条件を絞る（日程・人数・季節・場所）</button>
+    <div class="search-details" data-search-details hidden>
+      <div class="detail-grid">
+        <label>日程
+          <input type="date" data-detail="date" min="${todayISO()}" value="${esc(state.date)}">
+        </label>
+        <label>人数
+          <select data-detail="guests">
+            ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${state.guests===n?"selected":""}>${n}人</option>`).join("")}
+          </select>
+        </label>
+        <label>季節
+          <select data-detail="season">
+            <option value="">指定しない</option>
+            ${SEASONS.map(s => `<option value="${s}" ${state.season===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </label>
+        <label>場所のタイプ
+          <select data-detail="placeType">
+            <option value="">指定しない</option>
+            ${PLACE_TYPES.map(s => `<option value="${s}" ${state.placeType===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary search-submit">この条件で旅先を探す</button>
+  </form>`;
+}
+function bindSearchForm(container, onSubmit){
+  const form = container.querySelector("form");
+  form.querySelectorAll("[data-chip-group]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const group = chip.dataset.chipGroup;
+      const value = chip.dataset.chipValue;
+      if(group === "activities"){
+        if(state.activities.has(value)) state.activities.delete(value);
+        else state.activities.add(value);
+      }else if(group === "mood"){
+        state.mood = state.mood === value ? "" : value;
+      }else if(group === "days"){
+        state.days = state.days === value ? "" : value;
+      }else if(group === "budget"){
+        state.budget = state.budget === value ? "" : value;
+      }
+      refreshSearchForms();
+      if(currentView() === "search") renderResults();
+    });
+  });
+  const toggle = form.querySelector("[data-details-toggle]");
+  const details = form.querySelector("[data-search-details]");
+  toggle.addEventListener("click", () => {
+    const open = details.hidden;
+    details.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "詳細条件を閉じる" : "もっと条件を絞る（日程・人数・季節・場所）";
+  });
+  form.querySelectorAll("[data-detail]").forEach(input => {
+    input.addEventListener("change", () => {
+      const key = input.dataset.detail;
+      if(key === "guests") state.guests = Number(input.value);
+      else state[key] = input.value;
+      if(currentView() === "search") renderResults();
+    });
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    onSubmit();
+  });
+}
+function refreshSearchForms(){
+  document.querySelectorAll("[data-chip-group]").forEach(chip => {
+    const group = chip.dataset.chipGroup;
+    const value = chip.dataset.chipValue;
+    let on = false;
+    if(group === "activities") on = state.activities.has(value);
+    else if(group === "mood") on = state.mood === value;
+    else if(group === "days") on = state.days === value;
+    else if(group === "budget") on = state.budget === value;
+    chip.setAttribute("aria-pressed", String(on));
+  });
+  document.querySelectorAll("[data-detail]").forEach(input => {
+    const key = input.dataset.detail;
+    if(document.activeElement !== input) input.value = state[key];
+  });
+}
+function resetFilters(){
+  state.mood = ""; state.activities = new Set(); state.days = ""; state.budget = "";
+  state.date = ""; state.guests = 2; state.season = ""; state.placeType = "";
+  refreshSearchForms();
+  renderResults();
+}
+
+/* 絞り込み・並び替え */
+function budgetLimit(){
+  if(state.budget === "1万円以内") return 10000;
+  if(state.budget === "2万円以内") return 20000;
+  if(state.budget === "3万円以内") return 30000;
+  return Infinity;
+}
+function filteredSpots(){
+  const limit = budgetLimit();
+  let list = SPOTS.filter(spot => {
+    if(state.mood && !spot.moods.includes(state.mood)) return false;
+    for(const act of state.activities){
+      if(!spot.activities.includes(act)) return false;
+    }
+    if(state.days && !spot.days.includes(state.days)) return false;
+    if(spot.price > limit) return false;
+    if(state.season && !spot.seasons.includes(state.season)) return false;
+    if(state.placeType && spot.type !== state.placeType) return false;
+    return true;
+  });
+  const score = spot => spot.metrics.quiet + spot.metrics.extra + spot.metrics.few;
+  if(state.sort === "quiet") list.sort((a,b) => b.metrics.quiet - a.metrics.quiet);
+  else if(state.sort === "few") list.sort((a,b) => b.metrics.few - a.metrics.few);
+  else if(state.sort === "price") list.sort((a,b) => a.price - b.price);
+  else list.sort((a,b) => score(b) - score(a));
+  return list;
+}
+function renderResults(){
+  const list = filteredSpots();
+  const grid = document.getElementById("resultsGrid");
+  const empty = document.getElementById("resultsEmpty");
+  const count = document.getElementById("resultsCount");
+  const conditions = [];
+  if(state.mood) conditions.push(state.mood);
+  if(state.activities.size) conditions.push([...state.activities].join("・"));
+  if(state.days) conditions.push(state.days);
+  if(state.budget) conditions.push(state.budget);
+  if(state.season) conditions.push(state.season);
+  if(state.placeType) conditions.push(state.placeType);
+  count.textContent = (conditions.length ? conditions.join(" / ") + " ： " : "") + list.length + "件の旅先が見つかりました";
+  grid.innerHTML = list.map(spotCardHTML).join("");
+  empty.hidden = list.length > 0;
+  grid.hidden = list.length === 0;
+  bindFavButtons(grid);
+  observeReveals(grid);
+}
+
+/* トップ描画 */
+function renderHome(){
+  document.getElementById("moodGrid").innerHTML = MOOD_CARDS.map(card => `
+    <button type="button" class="mood-card reveal" data-mood-activity="${esc(card.activity)}"
+      aria-label="${esc(card.label)}で旅先を探す">
+      <img src="${card.image}" alt="${esc(card.alt)}" loading="lazy">
+      <span class="mood-card-text"><strong>${esc(card.label)}</strong><span>${esc(card.sub)}</span></span>
+    </button>`).join("");
+  document.querySelectorAll("[data-mood-activity]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activities = new Set([btn.dataset.moodActivity]);
+      refreshSearchForms();
+      location.hash = "#/search";
+      renderResults();
+    });
+  });
+
+  const recommended = [...SPOTS].sort((a,b) =>
+    (b.metrics.quiet + b.metrics.extra) - (a.metrics.quiet + a.metrics.extra)).slice(0,5);
+  const recGrid = document.getElementById("recommendGrid");
+  recGrid.innerHTML = recommended.map(spotCardHTML).join("");
+  bindFavButtons(recGrid);
+
+  document.getElementById("seasonGrid").innerHTML = SEASON_CARDS.map(card => `
+    <button type="button" class="season-card reveal" data-season="${card.season}"
+      aria-label="${card.season}のおすすめ旅先を探す">
+      <img src="${card.image}" alt="${esc(card.alt)}" loading="lazy">
+      <span class="season-card-text"><strong>${esc(card.label)}</strong><span>${esc(card.sub)}</span></span>
+    </button>`).join("");
+  document.querySelectorAll("[data-season]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.season = btn.dataset.season;
+      refreshSearchForms();
+      location.hash = "#/search";
+      renderResults();
+      showToast(btn.dataset.season + "のおすすめを表示しています");
+    });
+  });
+}
+
+/* 空き状況モック（日付とスポットから決定的に生成） */
+function availabilityFor(spotId, dateISO){
+  let hash = 0;
+  const seed = spotId + dateISO;
+  for(let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  const r = hash % 10;
+  if(r < 6) return {mark:"○", label:"空きあり", cls:"mark-ok", ok:true};
+  if(r < 9) return {mark:"△", label:"残りわずか", cls:"mark-few", ok:true};
+  return {mark:"×", label:"満室", cls:"mark-full", ok:false};
+}
+function nextDays(count){
+  const days = [];
+  const base = new Date();
+  for(let i = 1; i <= count; i++){
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    days.push(d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"));
+  }
+  return days;
+}
+
+/* 詳細 */
+let detailSelectedDate = "";
+function renderDetail(id){
+  const spot = spotById(id);
+  const container = document.getElementById("detailContent");
+  if(!spot){
+    container.innerHTML = '<div class="section section--plain"><div class="empty-state"><h1>旅先が見つかりませんでした</h1><p>お探しのページは移動した可能性があります。</p><a class="btn btn--primary" href="#/search">旅先を探す</a></div></div>';
+    return;
+  }
+  detailSelectedDate = state.date || "";
+  const fav = isFavorite(spot.id);
+  const metricDefs = [
+    ["静けさ", spot.metrics.quiet, "音や人の気配の少なさの目安"],
+    ["緑の濃さ", spot.metrics.green, "周囲の自然の豊かさの目安"],
+    ["人の少なさ", spot.metrics.few, "混雑のしにくさの目安"],
+    ["非日常度", spot.metrics.extra, "日常から離れた感覚の目安"]
+  ];
+  const availHTML = nextDays(14).map(iso => {
+    const a = availabilityFor(spot.id, iso);
+    const d = new Date(iso + "T00:00:00");
+    const week = ["日","月","火","水","木","金","土"][d.getDay()];
+    return `<button type="button" class="avail-day" data-avail-date="${iso}" ${a.ok ? "" : "disabled"}
+      aria-pressed="${detailSelectedDate === iso}" aria-label="${formatDateJP(iso)} ${a.label}">
+      <span>${d.getMonth()+1}/${d.getDate()}（${week}）</span><strong class="${a.cls}">${a.mark}</strong>
+    </button>`;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="detail-hero">
+      <img src="${spot.image}" alt="${esc(spot.alt)}">
+      <div class="detail-hero-copy">
+        <p class="spot-area">${esc(spot.area)}・${esc(spot.type)}</p>
+        <h1>${esc(spot.name)}</h1>
+        <p>${esc(spot.catch)}</p>
+      </div>
+    </div>
+    <div class="detail-layout">
+      <div class="detail-main">
+        <a class="back-link" href="#/search">← 旅先一覧に戻る</a>
+        <h2>この場所について</h2>
+        <p>${esc(spot.desc)}</p>
+        <p class="note-box">このスポットはポートフォリオ用の架空モデルです。実在の宿・事業者ではありません。料金や空き状況もデモ用の目安です。</p>
+        <h2>基本情報</h2>
+        <dl class="basic-info">
+          <div><dt>地域イメージ</dt><dd>${esc(spot.area)}</dd></div>
+          <div><dt>場所のタイプ</dt><dd>${esc(spot.type)}</dd></div>
+          <div><dt>おすすめの季節</dt><dd>${spot.seasons.join("・")}</dd></div>
+          <div><dt>日数の目安</dt><dd>${spot.days.join(" / ")}</dd></div>
+          <div><dt>1人あたり目安料金</dt><dd>${yen(spot.price)}〜</dd></div>
+          <div><dt>向いている気分</dt><dd>${spot.moods.join("・")}</dd></div>
+        </dl>
+        <h2>ここでできること</h2>
+        <div class="tag-row">${spot.activities.map(a => '<span class="tag">' + esc(a) + "</span>").join("")}</div>
+        <h2>ゆらり旅の独自指標</h2>
+        <div class="metrics">
+          ${metricDefs.map(([label, value, note]) => `
+            <div class="metric">
+              <div class="metric-head"><span>${label}</span><strong>${value}</strong></div>
+              <div class="metric-bar" role="img" aria-label="${label} ${value} / 100"><span style="width:${value}%"></span></div>
+              <p>${note}（100点満点）</p>
+            </div>`).join("")}
+        </div>
+        <p class="note-box" style="margin-top:1rem">独自指標は、静けさや非日常感を比べやすくするための、編集部によるデモ用のモデル評価です。実測値ではありません。</p>
+        <h2>おすすめの過ごし方</h2>
+        <ol class="timeline">
+          ${spot.timeline.map(([time, text]) => `<li><time>${esc(time)}</time><div><p>${esc(text)}</p></div></li>`).join("")}
+        </ol>
+        <h2>選べるプラン</h2>
+        <div class="plan-list">
+          ${spot.plans.map(plan => `
+            <div class="plan-card">
+              <div><h3>${esc(plan.name)}</h3><p>${esc(plan.desc)}</p></div>
+              <div>
+                <p class="plan-price">1人 ${yen(plan.price)}〜</p>
+                <button type="button" class="btn btn--primary" data-book-plan="${plan.id}">このプランで予約デモへ</button>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+      <aside class="detail-side" aria-label="空き状況と予約">
+        <h2>空き状況の目安</h2>
+        <p>今後14日間のデモ表示です。日付を選ぶと、予約デモに引き継がれます。</p>
+        <div class="availability">${availHTML}</div>
+        <p class="spot-price"><small>1人あたり目安</small>${yen(spot.price)}〜</p>
+        <button type="button" class="btn btn--primary" id="detailBookBtn">予約デモへ進む</button>
+        <button type="button" class="btn btn--ghost" data-fav-btn="${spot.id}" aria-pressed="${fav}" style="width:100%;margin-top:.7rem">
+          ${fav ? "♥ お気に入り済み" : "♡ お気に入りに保存"}
+        </button>
+        <p style="color:var(--deep-sage);font-size:.9rem">実際の予約・決済は行われません。</p>
+      </aside>
+    </div>`;
+
+  container.querySelectorAll("[data-avail-date]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      detailSelectedDate = btn.dataset.availDate;
+      container.querySelectorAll("[data-avail-date]").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.availDate === detailSelectedDate)));
+      showToast(formatDateJP(detailSelectedDate) + "を選択しました");
+    });
+  });
+  const goBooking = planId => {
+    startBooking(spot.id, planId || spot.plans[0].id, detailSelectedDate);
+    location.hash = "#/booking";
+  };
+  container.querySelector("#detailBookBtn").addEventListener("click", () => goBooking());
+  container.querySelectorAll("[data-book-plan]").forEach(btn => {
+    btn.addEventListener("click", () => goBooking(btn.dataset.bookPlan));
+  });
+  bindFavButtons(container);
+  /* 詳細側のお気に入りボタンの表示を同期 */
+  const favBtn = container.querySelector(".detail-side [data-fav-btn]");
+  if(favBtn){
+    const sync = () => { favBtn.textContent = isFavorite(spot.id) ? "♥ お気に入り済み" : "♡ お気に入りに保存"; };
+    favBtn.addEventListener("click", () => setTimeout(sync, 0));
+  }
+}
+
+/* お気に入り・予約履歴 */
+function renderFavorites(){
+  const grid = document.getElementById("favoritesGrid");
+  const empty = document.getElementById("favoritesEmpty");
+  const list = favorites.map(spotById).filter(Boolean);
+  grid.innerHTML = list.map(spotCardHTML).join("");
+  grid.hidden = list.length === 0;
+  empty.hidden = list.length > 0;
+  bindFavButtons(grid);
+  observeReveals(grid);
+
+  const reservations = loadJSON("yurariReservations", []);
+  const history = document.getElementById("reservationHistory");
+  if(reservations.length){
+    history.innerHTML = "<h2 style='margin-top:3rem'>予約デモの履歴</h2>" + reservations.slice().reverse().map(r => `
+      <div class="history-card">
+        <strong>${esc(r.spotName)}</strong>（${esc(r.planName)}）<br>
+        ${formatDateJP(r.date)}・${r.guests}人・合計 ${yen(r.total)}<br>
+        <span style="color:var(--deep-sage)">予約番号（デモ用）：${esc(r.number)}</span>
+      </div>`).join("");
+  }else{
+    history.innerHTML = "";
+  }
+}
+
+/* 予約デモ */
+function startBooking(spotId, planId, date){
+  const spot = spotById(spotId);
+  booking = {
+    step:1, spotId, planId: planId || spot.plans[0].id,
+    date: date || state.date || "", guests: state.guests || 2,
+    days: state.days && spot.days.includes(state.days) ? state.days : spot.days[0],
+    name:"", email:"", note:"", number:""
+  };
+}
+function bookingSpot(){ return spotById(booking.spotId); }
+function bookingPlan(){ return bookingSpot().plans.find(p => p.id === booking.planId) || bookingSpot().plans[0]; }
+function nightsFactor(days){ return days === "2泊以上" ? 2 : 1; }
+function bookingTotal(){ return bookingPlan().price * booking.guests * nightsFactor(booking.days); }
+
+function renderBooking(){
+  const container = document.getElementById("bookingContent");
+  if(!booking){
+    container.innerHTML = `<div class="empty-state"><h1>予約デモ</h1>
+      <p>まず旅先を選んでから、予約デモに進んでください。</p>
+      <a class="btn btn--primary" href="#/search">旅先を探す</a></div>`;
+    return;
+  }
+  const spot = bookingSpot();
+  const plan = bookingPlan();
+  const stepNames = ["日程・人数","プラン","入力","確認・完了"];
+  const stepsHTML = stepNames.map((name, i) => {
+    const n = i + 1;
+    const cls = n === booking.step ? 'aria-current="step"' : (n < booking.step ? 'class="done"' : "");
+    return `<li ${cls}>${n}. ${name}</li>`;
+  }).join("");
+
+  let body = "";
+  if(booking.step === 1){
+    body = `
+      <h2>日程と人数を選んでください</h2>
+      <div class="form-grid">
+        <label class="form-field" data-field="date">出発日（必須）
+          <input type="date" id="bkDate" min="${todayISO()}" value="${esc(booking.date)}">
+          <span class="field-error">今日以降の日付を選んでください。</span>
+        </label>
+        <label class="form-field" data-field="guests">人数
+          <select id="bkGuests">${[1,2,3,4,5,6].map(n => `<option value="${n}" ${booking.guests===n?"selected":""}>${n}人</option>`).join("")}</select>
+        </label>
+        <label class="form-field" data-field="days">日数
+          <select id="bkDays">${spot.days.map(d => `<option value="${d}" ${booking.days===d?"selected":""}>${d}</option>`).join("")}</select>
+          <span class="hint">2泊以上の場合は、料金を2泊分で計算します。</span>
+        </label>
+      </div>
+      <div class="booking-actions">
+        <a class="btn btn--ghost" href="#/spot/${spot.id}">詳細に戻る</a>
+        <button type="button" class="btn btn--primary" id="bkNext">プラン選択へ</button>
+      </div>`;
+  }else if(booking.step === 2){
+    body = `
+      <h2>プランを選んでください</h2>
+      <div class="plan-choice" role="radiogroup" aria-label="プラン選択">
+        ${spot.plans.map(p => `
+          <label class="plan-option">
+            <input type="radio" name="bkPlan" value="${p.id}" ${booking.planId===p.id?"checked":""}>
+            <span><strong>${esc(p.name)}</strong><br>${esc(p.desc)}</span>
+            <span class="plan-price">1人 ${yen(p.price)}</span>
+          </label>`).join("")}
+      </div>
+      <div class="booking-actions">
+        <button type="button" class="btn btn--ghost" id="bkBack">戻る</button>
+        <button type="button" class="btn btn--primary" id="bkNext">入力へ進む</button>
+      </div>`;
+  }else if(booking.step === 3){
+    body = `
+      <h2>予約者情報を入力してください</h2>
+      <p style="color:var(--deep-sage)">デモのため、入力内容が外部に送信されることはありません。</p>
+      <div class="form-grid">
+        <label class="form-field" data-field="name">お名前（必須）
+          <input type="text" id="bkName" autocomplete="name" value="${esc(booking.name)}" placeholder="例：山田 はな">
+          <span class="field-error">お名前を入力してください。</span>
+        </label>
+        <label class="form-field" data-field="email">メールアドレス（必須）
+          <input type="email" id="bkEmail" autocomplete="email" value="${esc(booking.email)}" placeholder="例：hana@example.com">
+          <span class="field-error">メールアドレスの形式を確認してください。</span>
+        </label>
+      </div>
+      <label class="form-field" style="margin-top:1rem">備考（任意）
+        <textarea id="bkNote" placeholder="到着予定時刻や、気になることがあればどうぞ">${esc(booking.note)}</textarea>
+      </label>
+      <div class="booking-actions">
+        <button type="button" class="btn btn--ghost" id="bkBack">戻る</button>
+        <button type="button" class="btn btn--primary" id="bkNext">確認画面へ</button>
+      </div>`;
+  }else if(booking.step === 4 && !booking.number){
+    body = `
+      <h2>内容を確認してください</h2>
+      <dl class="confirm-list">
+        <div><dt>旅先</dt><dd>${esc(spot.name)}（${esc(spot.area)}）</dd></div>
+        <div><dt>プラン</dt><dd>${esc(plan.name)}</dd></div>
+        <div><dt>日程</dt><dd>${formatDateJP(booking.date)}・${esc(booking.days)}</dd></div>
+        <div><dt>人数</dt><dd>${booking.guests}人</dd></div>
+        <div><dt>お名前</dt><dd>${esc(booking.name)}</dd></div>
+        <div><dt>メールアドレス</dt><dd>${esc(booking.email)}</dd></div>
+        ${booking.note ? `<div><dt>備考</dt><dd>${esc(booking.note)}</dd></div>` : ""}
+        <div><dt>合計（目安）</dt><dd><strong>${yen(bookingTotal())}</strong></dd></div>
+      </dl>
+      <p class="demo-note" style="margin-top:1.2rem">これはポートフォリオ用の予約デモです。ボタンを押しても、実際の予約や決済は行われません。</p>
+      <div class="booking-actions">
+        <button type="button" class="btn btn--ghost" id="bkBack">戻る</button>
+        <button type="button" class="btn btn--primary" id="bkConfirm">デモ予約を確定する</button>
+      </div>`;
+  }else{
+    body = `
+      <div class="complete-box">
+        <div class="complete-mark" aria-hidden="true">✓</div>
+        <h2>予約デモが完了しました</h2>
+        <p>ありがとうございます、${esc(booking.name)}さん。<br>
+        ${esc(spot.name)}（${esc(plan.name)}）<br>
+        ${formatDateJP(booking.date)}・${esc(booking.days)}・${booking.guests}人・合計 ${yen(bookingTotal())}</p>
+        <p class="reservation-number">予約番号（デモ用）：${esc(booking.number)}</p>
+        <p class="demo-note">実際の予約・決済は行われていません。予約内容はこの端末のブラウザに保存され、お気に入りページで確認できます。</p>
+        <div class="booking-actions">
+          <a class="btn btn--ghost" href="#/favorites">お気に入り・履歴を見る</a>
+          <a class="btn btn--primary" href="#/search">ほかの旅先も探す</a>
+        </div>
+      </div>`;
+  }
+
+  container.innerHTML = `
+    <div class="booking-head">
+      <h1>予約デモ</h1>
+      <p class="demo-note">ポートフォリオ用のデモ画面です。実際の予約・決済は行われず、入力内容が外部に送信されることもありません。</p>
+      <ol class="steps">${stepsHTML}</ol>
+    </div>
+    <div class="booking-layout">
+      <div class="booking-card">${body}</div>
+      <aside class="summary-card" aria-label="予約内容のまとめ">
+        <img src="${spot.image}" alt="${esc(spot.alt)}">
+        <h2>${esc(spot.name)}</h2>
+        <p style="margin:.3rem 0 0;opacity:.92">${esc(spot.area)}</p>
+        <ul class="summary-list">
+          <li><span>プラン</span><span>${esc(plan.name)}</span></li>
+          <li><span>日程</span><span>${booking.date ? formatDateJP(booking.date) : "未定"}</span></li>
+          <li><span>日数</span><span>${esc(booking.days)}</span></li>
+          <li><span>人数</span><span>${booking.guests}人</span></li>
+          <li><span>1人あたり</span><span>${yen(plan.price)}</span></li>
+        </ul>
+        <div class="summary-total"><span>合計（目安）</span><strong>${yen(bookingTotal())}</strong></div>
+      </aside>
+    </div>`;
+
+  const back = container.querySelector("#bkBack");
+  if(back) back.addEventListener("click", () => { booking.step--; renderBooking(); window.scrollTo({top:0}); });
+
+  const next = container.querySelector("#bkNext");
+  if(next) next.addEventListener("click", () => {
+    if(booking.step === 1){
+      const dateInput = container.querySelector("#bkDate");
+      booking.date = dateInput.value;
+      booking.guests = Number(container.querySelector("#bkGuests").value);
+      booking.days = container.querySelector("#bkDays").value;
+      const field = container.querySelector('[data-field="date"]');
+      if(!booking.date || booking.date < todayISO()){
+        field.classList.add("has-error");
+        dateInput.focus();
+        return;
+      }
+      field.classList.remove("has-error");
+    }else if(booking.step === 2){
+      const chosen = container.querySelector('input[name="bkPlan"]:checked');
+      if(chosen) booking.planId = chosen.value;
+    }else if(booking.step === 3){
+      booking.name = container.querySelector("#bkName").value.trim();
+      booking.email = container.querySelector("#bkEmail").value.trim();
+      booking.note = container.querySelector("#bkNote").value.trim();
+      let valid = true;
+      const nameField = container.querySelector('[data-field="name"]');
+      const emailField = container.querySelector('[data-field="email"]');
+      nameField.classList.toggle("has-error", !booking.name);
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email);
+      emailField.classList.toggle("has-error", !emailOk);
+      if(!booking.name){ container.querySelector("#bkName").focus(); valid = false; }
+      else if(!emailOk){ container.querySelector("#bkEmail").focus(); valid = false; }
+      if(!valid) return;
+    }
+    booking.step++;
+    renderBooking();
+    window.scrollTo({top:0});
+  });
+
+  const confirm = container.querySelector("#bkConfirm");
+  if(confirm) confirm.addEventListener("click", () => {
+    const rand = Math.random().toString(36).slice(2,6).toUpperCase();
+    booking.number = "YR-" + booking.date.replace(/-/g,"") + "-" + rand;
+    const reservations = loadJSON("yurariReservations", []);
+    reservations.push({
+      number:booking.number, spotId:spot.id, spotName:spot.name, planName:plan.name,
+      date:booking.date, days:booking.days, guests:booking.guests,
+      total:bookingTotal(), name:booking.name
+    });
+    saveJSON("yurariReservations", reservations);
+    renderBooking();
+    window.scrollTo({top:0});
+    showToast("予約デモが完了しました");
+  });
+
+  /* ステップ1・2の変更をサマリーへ即時反映 */
+  container.querySelectorAll("#bkDate,#bkGuests,#bkDays").forEach(input => {
+    input.addEventListener("change", () => {
+      booking.date = container.querySelector("#bkDate").value;
+      booking.guests = Number(container.querySelector("#bkGuests").value);
+      booking.days = container.querySelector("#bkDays").value;
+      renderBooking();
+    });
+  });
+  container.querySelectorAll('input[name="bkPlan"]').forEach(radio => {
+    radio.addEventListener("change", () => { booking.planId = radio.value; renderBooking(); });
+  });
+}
+
+/* 画面切替（URLハッシュ） */
+function currentView(){
+  const hash = location.hash || "#/";
+  if(hash.startsWith("#/search")) return "search";
+  if(hash.startsWith("#/spot/")) return "detail";
+  if(hash.startsWith("#/course")) return "course";
+  if(hash.startsWith("#/favorites")) return "favorites";
+  if(hash.startsWith("#/booking")) return "booking";
+  return "home";
+}
+function route(){
+  const view = currentView();
+  const hash = location.hash || "#/";
+  ["home","search","detail","course","favorites","booking"].forEach(name => {
+    document.getElementById("view-" + name).hidden = name !== view;
+  });
+  document.body.dataset.view = view;
+  document.querySelectorAll("[data-nav]").forEach(link => {
+    if(link.dataset.nav === view) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  });
+  if(view === "search") renderResults();
+  if(view === "detail") renderDetail(decodeURIComponent(hash.replace("#/spot/","")));
+  if(view === "favorites") renderFavorites();
+  if(view === "booking") renderBooking();
+  window.scrollTo({top:0});
+  observeReveals(document);
+}
+
+/* スクロールでのフェードイン */
+let revealObserver = null;
+function observeReveals(root){
+  const targets = root.querySelectorAll(".reveal:not(.is-visible)");
+  if(!("IntersectionObserver" in window) ||
+     window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+  }
+  targets.forEach(el => revealObserver.observe(el));
+}
+
+/* 初期化 */
+function init(){
+  const homeSearch = document.getElementById("homeSearch");
+  homeSearch.innerHTML = searchFormHTML("home");
+  bindSearchForm(homeSearch, () => {
+    if(currentView() === "search") renderResults();
+    else location.hash = "#/search";
+  });
+
+  const searchForm = document.getElementById("searchForm");
+  searchForm.innerHTML = searchFormHTML("search");
+  bindSearchForm(searchForm, () => renderResults());
+
+  document.getElementById("sortSelect").addEventListener("change", e => {
+    state.sort = e.target.value;
+    renderResults();
+  });
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+  document.getElementById("courseSearchBtn").addEventListener("click", () => {
+    state.activities = new Set(["古民家カフェ","田舎ごはん"]);
+    refreshSearchForms();
+    location.hash = "#/search";
+    renderResults();
+  });
+
+  renderHome();
+  updateFavCount();
+  window.addEventListener("hashchange", route);
+  route();
+}
+document.addEventListener("DOMContentLoaded", init);

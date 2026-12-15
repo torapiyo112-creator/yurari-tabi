@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゆらり旅｜週末、ちょっとひと休み。日本の自然で過ごす小さな旅</title>
+<meta name="description" content="ゆらり旅は、地名ではなく「したいこと」と今の気分から、日本国内の里山・温泉・森・川などの穴場を探して、週末の小さな旅を提案するポートフォリオ用デモサイトです。">
+<meta property="og:title" content="ゆらり旅｜週末、ちょっとひと休み。">
+<meta property="og:description" content="自然の中で、ゆっくり過ごす小さな旅を見つけよう。したいことから探す、日本の穴場旅行先の紹介・提案デモサイト。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hero-satoyama.jpg">
+<meta name="theme-color" content="#344C3D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23344C3D'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23F5F3EC'%3E%E3%82%86%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="#/" aria-label="ゆらり旅 トップへ">
+    <span class="logo-mark" aria-hidden="true">ゆ</span>
+    <span class="logo-text">ゆらり旅</span>
+  </a>
+  <nav class="header-nav" aria-label="主なメニュー">
+    <a href="#/search" data-nav="search">旅先を探す</a>
+    <a href="#/course" data-nav="course">週末モデルコース</a>
+    <a href="#/favorites" data-nav="favorites">お気に入り <span class="fav-count" id="favCount" aria-label="お気に入りの件数"></span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- トップ -->
+  <section class="view" id="view-home" aria-label="トップページ">
+    <div class="hero">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="images/hero-satoyama.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="hero-copy">
+        <p class="hero-kicker">日本の自然で過ごす、小さな旅</p>
+        <h1>週末、<br>ちょっとひと休み。</h1>
+        <p class="hero-sub">自然の中で、ゆっくり過ごす小さな旅を見つけよう。</p>
+      </div>
+      <div class="search-panel-wrap">
+        <div id="homeSearch"></div>
+      </div>
+    </div>
+
+    <section class="section mood-section" aria-labelledby="moodHeading">
+      <div class="section-head reveal">
+        <h2 id="moodHeading">どんな時間を過ごしたい？</h2>
+        <p>行き先が決まっていなくても大丈夫。今の気分や、してみたいことから旅先を探せます。</p>
+      </div>
+      <div class="mood-grid" id="moodGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="recommendHeading">
+      <div class="section-head reveal">
+        <h2 id="recommendHeading">おすすめの穴場スポット</h2>
+        <p>静けさや人の少なさも目安にしながら、週末に行きやすい場所を集めました。</p>
+      </div>
+      <div class="spot-grid spot-grid--editorial" id="recommendGrid"></div>
+      <p class="section-more"><a class="btn btn--ghost" href="#/search">すべての旅先を見る</a></p>
+    </section>
+
+    <section class="course-teaser reveal" aria-labelledby="courseTeaserHeading">
+      <img class="course-teaser-photo" src="images/train-pexels.jpg" alt="山あいの駅に停まる黄色いローカル線の列車" loading="lazy">
+      <div class="course-teaser-panel">
+        <p class="panel-kicker">週末モデルコース</p>
+        <h2 id="courseTeaserHeading">ローカル線に揺られて、<br>里山で一泊。</h2>
+        <p>金曜の夜に少しだけ準備して、土曜の朝に出発。棚田の見える古民家カフェ、川辺の散歩、焚き火と星空。予定を詰め込まない1泊2日の過ごし方を、時間の流れで紹介します。</p>
+        <a class="btn btn--primary" href="#/course">モデルコースを見る</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="seasonHeading">
+      <div class="section-head reveal">
+        <h2 id="seasonHeading">季節のおすすめ</h2>
+        <p>季節を選ぶと、その季節に気持ちよく過ごせる旅先を絞り込んで表示します。</p>
+      </div>
+      <div class="season-grid" id="seasonGrid"></div>
+    </section>
+  </section>
+
+  <!-- 旅先を探す -->
+  <section class="view" id="view-search" aria-label="旅先を探す" hidden>
+    <div class="page-hero page-hero--search">
+      <img src="images/cycling.jpg" alt="" aria-hidden="true">
+      <div class="page-hero-copy">
+        <h1>旅先を探す</h1>
+        <p>したいことや気分に合わせて、日本の自然の中の小さな旅を見つけよう。</p>
+      </div>
+    </div>
+    <div class="section section--search">
+      <div id="searchForm"></div>
+      <div class="results-bar">
+        <p class="results-count" id="resultsCount" role="status"></p>
+        <label class="sort-label">並び替え
+          <select id="sortSelect">
+            <option value="recommend">おすすめ順</option>
+            <option value="quiet">静けさ順</option>
+            <option value="few">人の少なさ順</option>
+            <option value="price">料金が安い順</option>
+          </select>
+        </label>
+      </div>
+      <div class="spot-grid" id="resultsGrid"></div>
+      <div class="empty-state" id="resultsEmpty" hidden>
+        <h2>条件に合う旅先が見つかりませんでした</h2>
+        <p>したいことを少し減らしたり、予算や日数を広げると見つかりやすくなります。</p>
+        <button type="button" class="btn btn--primary" id="resetFiltersBtn">条件をリセットする</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- スポット詳細 -->
+  <section class="view" id="view-detail" aria-label="スポット詳細" hidden>
+    <div id="detailContent"></div>
+  </section>
+
+  <!-- 週末モデルコース -->
+  <section class="view" id="view-course" aria-label="週末モデルコース" hidden>
+    <div class="page-hero page-hero--course">
+      <img src="images/river-unsplash.jpg" alt="" aria-hidden="true">
+      <div class="page-hero-copy">
+        <p class="panel-kicker">週末モデルコース</p>
+        <h1>ローカル線に揺られて、里山で一泊。</h1>
+        <p>予定は少なめに、休む時間を多めに。1泊2日のゆったりした過ごし方です。</p>
+      </div>
+    </div>
+    <div class="section course-layout">
+      <div class="course-sticky-photo reveal">
+        <img src="images/kominka.webp" alt="田んぼと山に囲まれた古民家" loading="lazy">
+        <p class="photo-note">棚田の見える古民家で、夕方までぼーっとするのも立派な予定です。</p>
+      </div>
+      <div>
+        <h2 class="course-day">1日目｜着いて、ゆるむ</h2>
+        <ol class="timeline">
+          <li><time>10:00</time><div><h3>ローカル線で出発</h3><p>車窓の緑を眺めながら、少しずつ日常から離れていきます。乗り換えは少なめの行程にしています。</p></div></li>
+          <li><time>12:30</time><div><h3>棚田の見える古民家カフェで昼ごはん</h3><p>地元の野菜を使った定食を、縁側の席でゆっくり。食後は田んぼ道を少しだけ散歩します。</p></div></li>
+          <li><time>15:00</time><div><h3>宿にチェックインして昼寝</h3><p>荷物を置いたら、まずは休む。夕方まで何もしない時間を確保するのがこのコースの要です。</p></div></li>
+          <li><time>17:30</time><div><h3>川辺を散歩して、温泉へ</h3><p>涼しくなった頃に川沿いを歩き、そのまま露天風呂へ。湯気の向こうに山並みが見えます。</p></div></li>
+          <li><time>19:00</time><div><h3>田舎ごはんと焚き火</h3><p>夕食のあとは焚き火を囲んで温かいお茶を。晴れていれば星空も楽しめます。</p></div></li>
+        </ol>
+        <h2 class="course-day">2日目｜朝を味わって、帰る</h2>
+        <ol class="timeline">
+          <li><time>7:30</time><div><h3>鳥の声で目覚めて朝ごはん</h3><p>炊きたてのごはんと味噌汁。朝の里山は空気が澄んでいて、それだけでごちそうです。</p></div></li>
+          <li><time>9:30</time><div><h3>畑の見学と野菜の収穫体験</h3><p>近くの農家さんに教えてもらいながら、季節の野菜を少しだけ収穫します。</p></div></li>
+          <li><time>11:30</time><div><h3>道の駅でおみやげ探し</h3><p>地元の味噌やジャムなど、帰ってからも旅を思い出せるものを選びます。</p></div></li>
+          <li><time>13:00</time><div><h3>ローカル線で帰路へ</h3><p>夕方には家に着く行程。月曜日に疲れを残さないのも、大切な旅の設計です。</p></div></li>
+        </ol>
+        <div class="course-cta">
+          <h2>このコースに近い旅先を探す</h2>
+          <p>古民家カフェや田舎ごはん、温泉など、コースの要素から旅先を絞り込めます。</p>
+          <button type="button" class="btn btn--primary" id="courseSearchBtn">近い旅先を見る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お気に入り -->
+  <section class="view" id="view-favorites" aria-label="お気に入り" hidden>
+    <div class="section section--plain">
+      <div class="section-head">
+        <h1>お気に入り</h1>
+        <p>気になった旅先を、ここに集めて見比べられます。この端末のブラウザに保存されます。</p>
+      </div>
+      <div class="spot-grid" id="favoritesGrid"></div>
+      <div class="empty-state" id="favoritesEmpty" hidden>
+        <h2>まだお気に入りがありません</h2>
+        <p>旅先カードのハートを押すと、ここに保存されます。</p>
+        <a class="btn btn--primary" href="#/search">旅先を探す</a>
+      </div>
+      <div id="reservationHistory"></div>
+    </div>
+  </section>
+
+  <!-- 予約デモ -->
+  <section class="view" id="view-booking" aria-label="予約デモ" hidden>
+    <div class="section section--plain">
+      <div id="bookingContent"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-logo">ゆらり旅</p>
+    <p class="footer-concept">週末、ちょっとひと休み。日本の自然の中で、ゆっくり過ごす小さな旅を見つける場所です。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="#/search">旅先を探す</a>
+      <a href="#/course">週末モデルコース</a>
+      <a href="#/favorites">お気に入り</a>
+    </nav>
+    <p class="footer-note">このサイトはポートフォリオ用のデモです。掲載スポットは架空のモデルで、実際の宿・事業者ではありません。予約画面もデモであり、実際の予約・決済は行われません。</p>
+    <p class="footer-credit">写真：Unsplash / Pexels などのフリー素材（出典の詳細は README を参照）</p>
+    <p class="footer-copy">© ゆらり旅（デモサイト）</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="スマートフォン用メニュー">
+  <a href="#/" data-nav="home"><span aria-hidden="true">⌂</span>ホーム</a>
+  <a href="#/search" data-nav="search"><span aria-hidden="true">⌕</span>旅を探す</a>
+  <a href="#/course" data-nav="course"><span aria-hidden="true">☰</span>コース</a>
+  <a href="#/favorites" data-nav="favorites"><span aria-hidden="true">♡</span>お気に入り</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
