@@ -1163,3 +1163,41 @@ html,body{overflow-x:hidden}
 /* セクション間の謎の大きな空間を詰める */
 .section{padding-top:clamp(48px,7vw,84px);padding-bottom:clamp(48px,7vw,84px)}
 #recentSection{padding-bottom:clamp(36px,5vw,56px)}
+
+/* 全体を一回り小さくして見やすくする */
+html{font-size:15px}
+body{line-height:1.65}
+.section{max-width:1080px;padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
+.section-head{margin-bottom:1.4rem}
+.section-head h2{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+.hero{min-height:72svh}
+.hero-copy h1{font-size:clamp(2rem,4.6vw,3.1rem)}
+.search-panel{padding:20px 22px}
+.search-panel h2{font-size:1.15rem}
+.chip{min-height:40px;padding:.45rem .85rem;font-size:.92rem}
+.btn{min-height:44px;padding:.6rem 1.2rem}
+.mood-card{min-height:220px}
+.mood-card-text strong{font-size:1.2rem}
+.spot-grid{gap:20px}
+.spot-body{padding:16px 18px 18px}
+.spot-name{font-size:1.08rem}
+.gourmet-grid{gap:18px}
+.course-teaser{min-height:460px}
+.page-hero{min-height:30svh}
+.detail-hero{min-height:52svh}
+.photo-strip-section{max-width:1080px}
+
+/* 検索欄とトップ画像は元の大きさのまま */
+.hero{min-height:0}
+.hero-copy h1{font-size:clamp(38px,6vw,64px)}
+.search-panel{padding:28px 30px}
+.search-panel h2{font-size:22px}
+.chip{min-height:54px;padding:.65rem 1.05rem;font-size:16px}
+
+/* 圧迫感のない、軽やかな見た目に */
+body{color:#3A4038;line-height:1.75}
+.section{padding-top:clamp(44px,6vw,68px);padding-bottom:clamp(44px,6vw,68px)}
+.section-head h2{font-size:clamp(1.35rem,2.3vw,1.7rem);letter-spacing:.03em}
+.spot-card,.gourmet-card,.mood-card{box-shadow:0 10px 28px rgba(31,70,51,.08)}
+.spot-grid,.gourmet-grid{gap:24px}
+.spot-catch,.gourmet-desc{color:#5A645A}
